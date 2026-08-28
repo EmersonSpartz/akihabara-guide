@@ -1,0 +1,429 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Akihabara Experience Map</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head><body>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b12;color:#e9e6f0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px 90px}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;margin:38px 0 10px;line-height:1.05}
+h1 em{font-style:normal;color:#ff4d6d}
+.sub{color:#a29db5;max-width:66ch;margin:0 0 26px;font-size:16px}
+.sub b{color:#e9e6f0;font-weight:600}
+#map{height:560px;border-radius:14px;border:1px solid #262336;margin-bottom:12px}
+.leaflet-container{background:#12111c}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.5)}
+.leaflet-control-attribution{background:rgba(11,11,18,.8)!important;color:#57526b!important}
+.leaflet-control-attribution a{color:#7d7793!important}
+.leaflet-bar a{background:#1d1934!important;color:#e9e6f0!important;border-color:#2b2740!important}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 34px;font-size:13px;color:#a29db5}
+.lg i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+.nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 44px}
+.nav a{color:#e9e6f0;text-decoration:none;border:1px solid #2b2740;border-left:3px solid var(--c);
+ padding:8px 14px;border-radius:8px;font-size:13.5px;background:#141221}
+.nav a b{color:#7d7793;font-weight:600;margin-left:4px}
+.nav a:hover{background:#1c1930}
+section{margin:0 0 56px;scroll-margin-top:16px}
+h2{font-size:22px;margin:0 0 4px;padding-left:13px;border-left:4px solid var(--c)}
+h2 span{color:#615c78;font-size:15px;font-weight:400}
+.blurb{color:#a29db5;margin:0 0 20px;padding-left:17px;max-width:70ch;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:16px}
+.card{background:#141221;border:1px solid #262336;border-top:3px solid var(--c);border-radius:12px;
+ padding:17px 18px 15px;display:flex;flex-direction:column;transition:.16s}
+.card.hi{background:#1d1934;border-color:var(--c);transform:translateY(-2px)}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.ct{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--c);font-weight:700}
+.pick{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:#2a2542;color:#d9d3ee;
+ padding:3px 8px;border-radius:20px;font-weight:700}
+.card h3{margin:0;font-size:18.5px;letter-spacing:-.01em;line-height:1.25}
+.jp{color:#6f6987;font-size:13px;margin:3px 0 11px}
+.th{margin:0 0 13px;color:#c8c3d8;font-size:14.2px;flex:1}
+.hrs{font-size:13.2px;color:#b8b2cc;border-top:1px solid #262336;padding-top:11px;margin-bottom:11px}
+.hrs span{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#615c78;margin-bottom:3px;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.b{font-size:11.5px;padding:3px 9px;border-radius:20px;font-weight:600}
+.b-f{background:#1f3326;color:#8fe0a8} .b-a{background:#33202c;color:#f0a0c0}
+.b-s{background:#1e2c38;color:#8fcfe8} .b-n{background:#242231;color:#7d7793}
+.links{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.links a{font-size:12.5px;text-decoration:none;color:#e9e6f0;background:#221f36;padding:6px 11px;border-radius:7px}
+.links a:hover{background:var(--c);color:#0b0b12;font-weight:600}
+.addr{font-size:11.5px;color:#57526b}
+.note{background:#141221;border:1px solid #262336;border-radius:12px;padding:20px 22px;margin:0 0 40px;color:#a29db5;font-size:14px}
+.note h3{margin:0 0 9px;color:#e9e6f0;font-size:15.5px}
+.note ol{margin:9px 0 0;padding-left:20px} .note li{margin-bottom:7px}
+.dl{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.dl a{display:block;text-decoration:none;background:#221f36;color:#e9e6f0;padding:10px 15px;border-radius:9px;
+ font-size:14px;font-weight:600;border:1px solid #2b2740}
+.dl a span{display:block;font-size:11.5px;font-weight:400;color:#7d7793;margin-top:2px}
+.dl a:hover{background:#2f2a4a}
+.note a{color:#4cc9f0}
+.note code{background:#221f36;padding:2px 6px;border-radius:4px;color:#c8c3d8;font-size:12.5px}
+@media(max-width:640px){
+ .wrap{padding:0 14px 60px}
+ #map{height:400px}
+ .grid{grid-template-columns:1fr;gap:13px}
+ .nav a{flex:1 1 auto}
+ h2{font-size:20px}
+}
+footer{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22px}
+.leaflet-popup-content-wrapper{background:#1d1934;color:#e9e6f0;border-radius:10px}
+.leaflet-popup-tip{background:#1d1934}
+.leaflet-popup-content{margin:12px 14px;font-size:13.5px}
+.leaflet-popup-content b{font-size:15px}
+.leaflet-popup-content a{color:#4cc9f0}
+</style>
+<div class="wrap">
+<h1>Akihabara: <em>what all those signs actually say</em></h1>
+<p class="sub">39 venues, all verified open as of August 2026. Sorted by how committed the theme is, not by rating. Every closed-down famous one has been stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b> and <b>Niku no Mansei</b> are all gone, despite still being all over the blogs).</p>
+<div id="map"></div>
+<div class="legend"><span class="lg"><i style="background:#ff4d6d"></i>Themed venue</span><span class="lg"><i style="background:#c77dff"></i>Concept cafe</span><span class="lg"><i style="background:#4cc9f0"></i>Shisha</span><span class="lg"><i style="background:#ffb703"></i>Historic Kanda</span><span class="lg"><i style="background:#52b788"></i>Bar / craft</span><span class="lg"><i style="background:#f77f00"></i>Animal cafe</span></div>
+<div class="nav"><a href="#s0" style="--c:#ff4d6d">Themed venue <b>8</b></a><a href="#s1" style="--c:#c77dff">Concept cafe <b>16</b></a><a href="#s2" style="--c:#4cc9f0">Shisha <b>6</b></a><a href="#s3" style="--c:#ffb703">Historic Kanda <b>5</b></a><a href="#s4" style="--c:#52b788">Bar / craft <b>2</b></a><a href="#s5" style="--c:#f77f00">Animal cafe <b>2</b></a></div>
+<div class="note"><h3>Get these as pins in your own Google Maps</h3>
+<p style="margin:0 0 12px">Easiest on a laptop, then it syncs to your phone. Grab a file:</p>
+<div class="dl"><a href="akihabara-map.kml" download>Download KML <span>pre-grouped by category</span></a><a href="akihabara-google-my-maps-import.csv" download>Download CSV <span>full data, all columns</span></a></div>
+<ol>
+<li>Open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">google.com/mymaps</a> → <b>Create a new map</b>.</li>
+<li><b>Import</b> → drop in the file you just downloaded.</li>
+<li><b>KML:</b> nothing else to do, it arrives grouped into folders by category.<br><b>CSV:</b> it asks which columns to position by — tick <b>Latitude</b> and <b>Longitude</b>; for the title column pick <b>Name</b>. Then <b>Group places by</b> → <b>Category</b> to colour the pins.</li>
+</ol>
+<p style="margin:12px 0 0">It then shows up under <b>Saved → Maps</b> in the Google Maps phone app, pin by pin, with hours and theme in each pin. Or just use the map above and tap <b>Google Maps</b> on any card for directions.</p></div>
+<section id="s0"><h2 style="--c:#ff4d6d">Themed venue <span>8</span></h2><p class="blurb">The big set-pieces. Full-build worlds you eat and drink inside.</p><div class="grid"><article class="card" id="c0" data-i="0" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div><span class="pick">Top pick</span></header>
+<h3>Final Fantasy XIV Eorzea Cafe</h3>
+
+<p class="th">Official FFXIV tavern, built as the Carline Canopy from Gridania. Alchemist-potion mocktails, in-world menu, staff in character. Booking basically required.</p>
+<div class="hrs"><span>Hours</span>Daily 10:45–23:00, 90-minute seatings. ¥1,200 cover incl. 1 drink + coaster.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=FINAL%20FANTASY%20EORZEA%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-1-10%20%E3%83%91%E3%82%BB%E3%83%A9%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84AKIBA%E3%83%9E%E3%83%AB%E3%83%81%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%86%E3%82%A4%E3%83%B3%E3%83%A1%E3%83%B3%E3%83%882F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/FINAL%20FANTASY%20EORZEA%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-1-10%20%E3%83%91%E3%82%BB%E3%83%A9%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84AKIBA%E3%83%9E%E3%83%AB%E3%83%81%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%86%E3%82%A4%E3%83%B3%E3%83%A1%E3%83%B3%E3%83%882F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.pasela.co.jp/paselabo_shop/ff_eorzea/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田1-1-10 パセラリゾーツAKIBAマルチエンターテインメント2F</div></article><article class="card" id="c1" data-i="1" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div><span class="pick">Top pick</span></header>
+<h3>Little TGV (Railway Izakaya)</h3>
+<div class="jp">鉄道居酒屋 LittleTGV</div>
+<p class="th">Train-otaku izakaya. Interior is a rail carriage, staff are &#x27;attendants&#x27;, real railway hardware everywhere, station-announcement gags. Running since 2004.</p>
+<div class="hrs"><span>Hours</span>Roughly Tue/Wed–Fri 18:00–22:00-ish, Sat 16:00–, Sun 12:00–. Closed Mon. Sources disagree — check X before going.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%89%84%E9%81%93%E5%B1%85%E9%85%92%E5%B1%8B%20LittleTGV%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-5%20%E3%82%A4%E3%82%B5%E3%83%9F%E3%83%A4%E7%AC%AC3%E3%83%93%E3%83%AB4F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E9%89%84%E9%81%93%E5%B1%85%E9%85%92%E5%B1%8B%20LittleTGV%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-5%20%E3%82%A4%E3%82%B5%E3%83%9F%E3%83%A4%E7%AC%AC3%E3%83%93%E3%83%AB4F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://littletgv.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-10-5 イサミヤ第3ビル4F</div></article><article class="card" id="c2" data-i="2" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div><span class="pick">Top pick</span></header>
+<h3>MOGRA</h3>
+
+<p class="th">Basement DJ bar/club that plays only anime songs, game music, doujin and Niconico tracks. Not a concafe — an actual club with a serious sound system. Weeknights it runs as a bar, Fri/Sat until 5am.</p>
+<div class="hrs"><span>Hours</span>Weekdays &amp; Sun 18:00–23:00 / Fri-Sat 18:00–05:00. ~¥1,300 + 1 drink.</div>
+<div class="badges"><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=MOGRA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E7%A7%8B%E8%91%89%E5%8E%9F3-11%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/MOGRA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E7%A7%8B%E8%91%89%E5%8E%9F3-11%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://club-mogra.jp/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都台東区秋葉原3-11 地下1階</div></article><article class="card" id="c3" data-i="3" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div><span class="pick">Top pick</span></header>
+<h3>Ninja Cafe Shinobazu (Akihabara Manseijo)</h3>
+<div class="jp">忍者喫茶 不忍カフェ 秋葉原万世城</div>
+<p class="th">Full ninja castle over 3 floors. Staff are ninja: shuriken-throwing, sword-catching, board-breaking, poi light show, matcha whisking. Closest thing in Akiba to an actual attraction you eat inside.</p>
+<div class="hrs"><span>Hours</span>Weekdays 16:00–22:00 / Sat-Sun-hol 13:00–22:00 (LO 30 min before). Closed Mondays.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E8%80%85%E5%96%AB%E8%8C%B6%20%E4%B8%8D%E5%BF%8D%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%E4%B8%87%E4%B8%96%E5%9F%8E%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-2-3%20%E5%9C%9F%E5%B1%8B%E3%83%93%E3%83%AB2F%E3%80%9C4F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E5%BF%8D%E8%80%85%E5%96%AB%E8%8C%B6%20%E4%B8%8D%E5%BF%8D%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%E4%B8%87%E4%B8%96%E5%9F%8E%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-2-3%20%E5%9C%9F%E5%B1%8B%E3%83%93%E3%83%AB2F%E3%80%9C4F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shinobazu-cafe.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田1-2-3 土屋ビル2F〜4F</div></article><article class="card" id="c4" data-i="4" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div><span class="pick">Top pick</span></header>
+<h3>Tokyo Video Gamers</h3>
+
+<p class="th">Retro game bar under the railway arches, officially licensed by SNK, Sega, Arc System Works. Play Space Invaders and fighters while you eat and drink. Open from 11am so it works as a daytime spot too.</p>
+<div class="hrs"><span>Hours</span>11:00–23:00 (LO 22:30)</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=TOKYO%20VIDEO%20GAMERS%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%201-9" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/TOKYO%20VIDEO%20GAMERS%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%201-9%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://r.gnavi.co.jp/3zda1k6w0000/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田練塀町13-1 SEEKBASE 1-9</div></article><article class="card" id="c5" data-i="5" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div></header>
+<h3>Akiba Guild</h3>
+<div class="jp">アキバギルド</div>
+<p class="th">Large casino-arcade hybrid, opens 11:00 on weekends — one of the few concept venues open in the morning.</p>
+<div class="hrs"><span>Hours</span>Weekdays 15:00–23:00 / Weekends 11:00–23:00</div>
+<div class="badges"><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AD%E3%83%90%E3%82%AE%E3%83%AB%E3%83%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-6%20%E5%B0%8F%E6%9A%AE%E3%83%93%E3%83%AB4F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%82%A2%E3%82%AD%E3%83%90%E3%82%AE%E3%83%AB%E3%83%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-6%20%E5%B0%8F%E6%9A%AE%E3%83%93%E3%83%AB4F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田1-11-6 小暮ビル4F</div></article><article class="card" id="c6" data-i="6" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div></header>
+<h3>Casino Quest</h3>
+<div class="jp">カジノクエスト</div>
+<p class="th">Real casino tables (chips, no cash payout) dealt by maid croupiers. Blackjack, poker, roulette.</p>
+<div class="hrs"><span>Hours</span>Weekdays 17:00–23:00 / Sat 13:00–23:00 / Sun 13:00–22:30</div>
+<div class="badges"><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%82%B8%E3%83%8E%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-14-9%20%E7%AC%AC26%E6%9D%B1%E3%83%93%E3%83%AB7F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%82%AB%E3%82%B8%E3%83%8E%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-14-9%20%E7%AC%AC26%E6%9D%B1%E3%83%93%E3%83%AB7F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-14-9 第26東ビル7F</div></article><article class="card" id="c7" data-i="7" style="--c:#ff4d6d">
+<header><div class="ct">Themed venue</div></header>
+<h3>Takamari Laboratory</h3>
+<div class="jp">高まり研究所</div>
+<p class="th">Anime-song karaoke bar staffed by lab &#x27;researchers&#x27; in white coats. All-you-can-drink packages, open to 5am Fri-Sun.</p>
+<div class="hrs"><span>Hours</span>18:00–23:00 / Fri-Sun &amp; hol 18:00–05:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E3%81%BE%E3%82%8A%E7%A0%94%E7%A9%B6%E6%89%80%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-6-17%20%E8%8F%8A%E5%9C%B0%E3%83%93%E3%83%AB1%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E9%AB%98%E3%81%BE%E3%82%8A%E7%A0%94%E7%A9%B6%E6%89%80%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-6-17%20%E8%8F%8A%E5%9C%B0%E3%83%93%E3%83%AB1%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-6-17 菊地ビル1階</div></article></div></section><section id="s1"><h2 style="--c:#c77dff">Concept cafe <span>16</span></h2><p class="blurb">Concafes. The signs you can&#x27;t read. Ranked by how committed the theme is.</p><div class="grid"><article class="card" id="c8" data-i="8" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div><span class="pick">Top pick</span></header>
+<h3>Chuunibyou Kissa PIERROT</h3>
+<div class="jp">厨二病喫茶 PIERROT</div>
+<p class="th">Gothic &#x27;sweet nightmare&#x27; cafe built on chuunibyou (teenage-delusion) aesthetics. Dark-cute interior, each cast member plays a character. One of the strongest-designed rooms in Akiba.</p>
+<div class="hrs"><span>Hours</span>14:00–23:00. Closed Mondays.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%8E%A8%E4%BA%8C%E7%97%85%E5%96%AB%E8%8C%B6%20PIERROT%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-15%20%E7%AE%B8%E5%8B%9D%E3%83%93%E3%83%AB5%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E5%8E%A8%E4%BA%8C%E7%97%85%E5%96%AB%E8%8C%B6%20PIERROT%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-15%20%E7%AE%B8%E5%8B%9D%E3%83%93%E3%83%AB5%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/shop/11543/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-1-15 箸勝ビル5階</div></article><article class="card" id="c9" data-i="9" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div><span class="pick">Top pick</span></header>
+<h3>Cure Maid Cafe</h3>
+
+<p class="th">The original maid cafe, opened 2001. Deliberately quiet: classical music, Victorian uniforms, no chanting, no games. Antique tearoom, not a show. The one you can actually work in.</p>
+<div class="hrs"><span>Hours</span>Mon-Sat 11:00–20:00 / Sun &amp; hol 11:00–19:00</div>
+<div class="badges"><span class="b b-f">Food</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=CURE%20MAID%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-15-5%20%E3%82%B8%E3%83%BC%E3%82%B9%E3%83%88%E3%82%A2%E3%83%BB%E3%82%A2%E3%82%AD%E3%83%906F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/CURE%20MAID%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-15-5%20%E3%82%B8%E3%83%BC%E3%82%B9%E3%83%88%E3%82%A2%E3%83%BB%E3%82%A2%E3%82%AD%E3%83%906F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.gltjp.com/en/directory/item/14187" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-15-5 ジーストア・アキバ6F</div></article><article class="card" id="c10" data-i="10" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div><span class="pick">Top pick</span></header>
+<h3>Luna Paradox (Main)</h3>
+<div class="jp">ルナパラドックス 本館</div>
+<p class="th">Vaporwave. 80s-2000s Japanese anime/game/early-internet aesthetic played completely straight. Main branch also runs a serious meat kitchen (wagyu steak), so it doubles as an actual dinner.</p>
+<div class="hrs"><span>Hours</span>17:00–23:00 (irregular). Closed Wednesdays.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%83%8A%E3%83%91%E3%83%A9%E3%83%89%E3%83%83%E3%82%AF%E3%82%B9%20%E6%9C%AC%E9%A4%A8%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B05-4-5" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%83%AB%E3%83%8A%E3%83%91%E3%83%A9%E3%83%89%E3%83%83%E3%82%AF%E3%82%B9%20%E6%9C%AC%E9%A4%A8%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B05-4-5%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.moe-navi.jp/shop/9925/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田5-4-5</div></article><article class="card" id="c11" data-i="11" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div><span class="pick">Top pick</span></header>
+<h3>Mononopu (Sengoku Maid Cafe &amp; Bar)</h3>
+<div class="jp">戦国メイドカフェ&amp;バー もののぷ</div>
+<p class="th">Sengoku warlord era. Maids are &#x27;daughters of famous warlords&#x27;, armour on the walls, samurai menu. World&#x27;s only Sengoku x moe fusion, per the shop.</p>
+<div class="hrs"><span>Hours</span>Mon-Tue 14:00–21:30 / Wed-Fri 14:00–22:30 / Sat &amp; hol 12:00–22:30 / Sun 12:00–21:30</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E6%88%A6%E5%9B%BD%E3%83%A1%E3%82%A4%E3%83%89%E3%82%AB%E3%83%95%E3%82%A7%26%E3%83%90%E3%83%BC%20%E3%82%82%E3%81%AE%E3%81%AE%E3%81%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-6-2%20%E3%81%84%E3%81%99%E3%82%9E%E3%83%93%E3%83%AB5%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E6%88%A6%E5%9B%BD%E3%83%A1%E3%82%A4%E3%83%89%E3%82%AB%E3%83%95%E3%82%A7%26%E3%83%90%E3%83%BC%20%E3%82%82%E3%81%AE%E3%81%AE%E3%81%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-6-2%20%E3%81%84%E3%81%99%E3%82%9E%E3%83%93%E3%83%AB5%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://mononopu.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-6-2 いすゞビル5階</div></article><article class="card" id="c12" data-i="12" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div><span class="pick">Top pick</span></header>
+<h3>Zange no Jikan Desu (Confession Time)</h3>
+<div class="jp">懺悔の時間です</div>
+<p class="th">Church. You are a lost lamb, the staff are nuns, and the bit is that you confess. Interior built as &#x27;Aiama Church&#x27;. Runs to 1am.</p>
+<div class="hrs"><span>Hours</span>17:00–25:00 (1am). Open year-round.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E6%87%BA%E6%82%94%E3%81%AE%E6%99%82%E9%96%93%E3%81%A7%E3%81%99%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA17-3%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%A6%99%E8%A6%8B%E5%B1%8B%E3%83%93%E3%83%AB2F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E6%87%BA%E6%82%94%E3%81%AE%E6%99%82%E9%96%93%E3%81%A7%E3%81%99%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA17-3%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%A6%99%E8%A6%8B%E5%B1%8B%E3%83%93%E3%83%AB2F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/shop/11606/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田松永町17-3 秋葉原妙見屋ビル2F</div></article><article class="card" id="c13" data-i="13" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>@home cafe (main branch)</h3>
+<div class="jp">@ほぉ~むカフェ 本店</div>
+<p class="th">The biggest and most famous maid cafe in Akihabara, and the one the touts on the street are mostly steering you toward. Loud, chanting, ketchup drawings, photo sets. Go once for the canonical version.</p>
+<div class="hrs"><span>Hours</span>Mon-Fri 11:30–22:00 / Sat-Sun-hol 10:30–22:00. Open year-round.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%40%E3%81%BB%E3%81%89~%E3%82%80%E3%82%AB%E3%83%95%E3%82%A7%20%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-4%20%E3%83%9F%E3%83%84%E3%83%AF%E3%83%93%E3%83%AB3F%E2%80%937F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%40%E3%81%BB%E3%81%89~%E3%82%80%E3%82%AB%E3%83%95%E3%82%A7%20%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-4%20%E3%83%9F%E3%83%84%E3%83%AF%E3%83%93%E3%83%AB3F%E2%80%937F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://r.gnavi.co.jp/bzpt8yfd0000/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田1-11-4 ミツワビル3F–7F</div></article><article class="card" id="c14" data-i="14" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Bunny&#x27;s Guild</h3>
+
+<p class="th">Bunny-girl casino-lounge styling, in the same building as Witches Garden. 60-min all-you-can-drink ¥4,000. Open to 5am Fri/Sat.</p>
+<div class="hrs"><span>Hours</span>Sun-Thu 17:00–24:00 / Fri-Sat 17:00–05:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Bunny%27s%20Guild%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%205F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/Bunny%27s%20Guild%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%205F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-1-10 OAK akihabara 5F</div></article><article class="card" id="c15" data-i="15" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Cafe &amp; Bar WANTED</h3>
+
+<p class="th">Wild West saloon: cowgirls plus danso (cross-dressed) cowboys. One of the very few non-Japanese-fantasy themes in Akiba, and it runs till 5am.</p>
+<div class="hrs"><span>Hours</span>17:00–05:00 daily, no closing day</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=cafe%20%26%20bar%20WANTED%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-6%20AKIBA426%E3%83%93%E3%83%AB5%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/cafe%20%26%20bar%20WANTED%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-6%20AKIBA426%E3%83%93%E3%83%AB5%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-2-6 AKIBA426ビル5階</div></article><article class="card" id="c16" data-i="16" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Like a Doll</h3>
+
+<p class="th">Ball-jointed doll concept, strict monochrome interior. Visually the most austere concafe on this list — closer to an art installation than a moe room.</p>
+<div class="hrs"><span>Hours</span>Weekdays 17:00–23:00 / Weekends 15:00–23:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Like%20a%20Doll%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/Like%20a%20Doll%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-2-7 地下1階</div></article><article class="card" id="c17" data-i="17" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Lung Lung</h3>
+<div class="jp">龍龍 -ロンロン-</div>
+<p class="th">China-themed: cheongsam maids, shumai you can&#x27;t get elsewhere, red-and-gold room.</p>
+<div class="hrs"><span>Hours</span>Weekdays 17:00–23:00 / Weekends 15:00–23:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%BE%8D%E9%BE%8D%20-%E3%83%AD%E3%83%B3%E3%83%AD%E3%83%B3-%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-3-5%20%E7%AC%AC%E4%BA%8C%E4%B8%AD%E6%9D%91%E3%83%93%E3%83%AB2%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E9%BE%8D%E9%BE%8D%20-%E3%83%AD%E3%83%B3%E3%83%AD%E3%83%B3-%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-3-5%20%E7%AC%AC%E4%BA%8C%E4%B8%AD%E6%9D%91%E3%83%93%E3%83%AB2%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田1-3-5 第二中村ビル2階</div></article><article class="card" id="c18" data-i="18" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Magical Lollipop</h3>
+<div class="jp">マジカルロリポップ</div>
+<p class="th">Apprentice witches. Omurice drawn to order, original cocktails, and Russian-roulette takoyaki (one is loaded).</p>
+<div class="hrs"><span>Hours</span>Weekdays 17:00–23:00 / Weekends 15:00–23:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%AD%E3%83%AA%E3%83%9D%E3%83%83%E3%83%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20TIT%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%AD%E3%83%AA%E3%83%9D%E3%83%83%E3%83%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20TIT%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-2-7 TIT秋葉原3階</div></article><article class="card" id="c19" data-i="19" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Maidreamin (Akihabara main)</h3>
+<div class="jp">めいどりーみん 秋葉原本店</div>
+<p class="th">The other big chain. Cafe by day, alcohol by night, English-friendly, very tourist-legible. Lower commitment than the small concafes.</p>
+<div class="hrs"><span>Hours</span>Roughly 11:00–23:00 daily.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%81%E3%81%84%E3%81%A9%E3%82%8A%E3%83%BC%E3%81%BF%E3%82%93%20%E7%A7%8B%E8%91%89%E5%8E%9F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-17%20%E4%BD%8F%E5%90%89%E3%83%93%E3%83%AB7F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%82%81%E3%81%84%E3%81%A9%E3%82%8A%E3%83%BC%E3%81%BF%E3%82%93%20%E7%A7%8B%E8%91%89%E5%8E%9F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-17%20%E4%BD%8F%E5%90%89%E3%83%93%E3%83%AB7F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://maidreamin.com/shop/detail.html?id=1" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-16-17 住吉ビル7F</div></article><article class="card" id="c20" data-i="20" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Mermaid Akihabara</h3>
+<div class="jp">マーメイド秋葉原</div>
+<p class="th">Deep sea. The whole room is built as an underwater world — the most committed interior build of the mermaid/ocean concafes.</p>
+<div class="hrs"><span>Hours</span>Evening into late night; varies. Check X (@mermaid_bar).</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%BC%E3%83%A1%E3%82%A4%E3%83%89%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB9F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%83%9E%E3%83%BC%E3%83%A1%E3%82%A4%E3%83%89%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB9F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/shop/6030/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-4-7 MTビル9F</div></article><article class="card" id="c21" data-i="21" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Prison Cafe Akihabara</h3>
+<div class="jp">プリズンカフェ 秋葉原</div>
+<p class="th">Prison. Cell bars, inmate cast, guard bit. The closest surviving thing to the old Lock Up now that the prison izakaya chain is gone.</p>
+<div class="hrs"><span>Hours</span>18:00–25:00 daily</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%83%97%E3%83%AA%E3%82%BA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA%20%E6%9D%BE%E5%B1%8B%E3%83%93%E3%83%AB3F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%83%97%E3%83%AA%E3%82%BA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA%20%E6%9D%BE%E5%B1%8B%E3%83%93%E3%83%AB3F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/shop/7591/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田松永町 松屋ビル3F</div></article><article class="card" id="c22" data-i="22" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Witches Garden</h3>
+<div class="jp">ウィッチズガーデン</div>
+<p class="th">Witch/fantasy garden. Notable mostly for the hours — open until 5am Mon–Sat, which almost nothing else does.</p>
+<div class="hrs"><span>Hours</span>Mon-Fri 17:00–05:00 / Sat 13:00–05:00 / Sun until 22:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%204%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%204%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://shop.caferun.jp/column/15" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-1-10 OAK akihabara 4階</div></article><article class="card" id="c23" data-i="23" style="--c:#c77dff">
+<header><div class="ct">Concept cafe</div></header>
+<h3>Yuuyuu Yashiki (Haunted Mansion)</h3>
+<div class="jp">幽遊屋敷</div>
+<p class="th">Haunted mansion. The lore: ghosts who burned to death in a bar on this spot still hold their party here. Basement of the same building as Mermaid, so you can do deep sea upstairs and the afterlife downstairs.</p>
+<div class="hrs"><span>Hours</span>16:00–25:00, no closing day</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%B9%BD%E9%81%8A%E5%B1%8B%E6%95%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E5%B9%BD%E9%81%8A%E5%B1%8B%E6%95%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="http://www.uuyashiki-akb.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-4-7 MTビル地下1階</div></article></div></section><section id="s2"><h2 style="--c:#4cc9f0">Shisha <span>6</span></h2><p class="blurb">Shisha lounges, including two that are also concept cafes.</p><div class="grid"><article class="card" id="c24" data-i="24" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div><span class="pick">Top pick</span></header>
+<h3>Kemuri Chudoku (Maid Shisha)</h3>
+<div class="jp">けむりちゅーどく 秋葉原シーシャ</div>
+<p class="th">Shisha served by maids — the two Akihabara things fused. Claims to be the cutest shisha shop in Japan; pricing is actually below normal shisha rates. Open to 5am.</p>
+<div class="hrs"><span>Hours</span>Mon-Fri 16:00–05:00 / Sat-Sun 14:00–05:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%91%E3%82%80%E3%82%8A%E3%81%A1%E3%82%85%E3%83%BC%E3%81%A9%E3%81%8F%20%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%B7%E3%83%BC%E3%82%B7%E3%83%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-8%20DB%E6%9C%AB%E5%BA%83%E7%94%BA2F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%81%91%E3%82%80%E3%82%8A%E3%81%A1%E3%82%85%E3%83%BC%E3%81%A9%E3%81%8F%20%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%B7%E3%83%BC%E3%82%B7%E3%83%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-8%20DB%E6%9C%AB%E5%BA%83%E7%94%BA2F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://kemuchu-akb.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-7-8 DB末広町2F</div></article><article class="card" id="c25" data-i="25" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div></header>
+<h3>Anipoli Akihabara</h3>
+<div class="jp">アニポリ秋葉原</div>
+<p class="th">Animal x Police concept cafe that is also a shisha lounge. Costumed cast, open 19:00 to 6am.</p>
+<div class="hrs"><span>Hours</span>19:00–06:00 daily</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%9D%E3%83%AA%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-13%20FT%E3%83%93%E3%83%AB5%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%82%A2%E3%83%8B%E3%83%9D%E3%83%AA%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-13%20FT%E3%83%93%E3%83%AB5%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.japanshishatimes.jp/feature/shishamatome-akiba" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-16-13 FTビル5階</div></article><article class="card" id="c26" data-i="26" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div></header>
+<h3>C.STAND Akihabara</h3>
+<div class="jp">C.STAND 秋葉原店</div>
+<p class="th">8th-floor shisha and drinks bar, very cheap (beer from ¥220), open 13:00 to 5am, full food menu.</p>
+<div class="hrs"><span>Hours</span>13:00–05:00 daily</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=C.STAND%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-2%20HULIC%EF%BC%86New%20AKIHABARA%208F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/C.STAND%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-2%20HULIC%EF%BC%86New%20AKIHABARA%208F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.japanshishatimes.jp/feature/shishamatome-akiba" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-4-2 HULIC＆New AKIHABARA 8F</div></article><article class="card" id="c27" data-i="27" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div></header>
+<h3>Kemuri Lab Akihabara</h3>
+
+<p class="th">Straight, serious shisha lounge — ground floor, no gimmick, opens 13:00. The one to pick if you want shisha without a concept.</p>
+<div class="hrs"><span>Hours</span>13:00–24:00 daily</div>
+<div class="badges"><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Shisha%20Cafe%20%26%20Lounge%20KEMURI%20LAB%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-2%20%E3%83%A9%E3%83%86%E3%82%A3%E3%82%B9%E3%83%87%E3%83%A5%E3%82%AA%E6%9C%AB%E5%BA%831F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/Shisha%20Cafe%20%26%20Lounge%20KEMURI%20LAB%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-2%20%E3%83%A9%E3%83%86%E3%82%A3%E3%82%B9%E3%83%87%E3%83%A5%E3%82%AA%E6%9C%AB%E5%BA%831F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.japanshishatimes.jp/feature/shishamatome-akiba" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-7-2 ラティスデュオ末広1F</div></article><article class="card" id="c28" data-i="28" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div></header>
+<h3>Shisha Bar Madoi</h3>
+<div class="jp">Shisha Bar まどい 秋葉原</div>
+<p class="th">Small bar-style shisha spot, late hours.</p>
+<div class="hrs"><span>Hours</span>Wed-Sat 17:00–04:00 / Sun 15:00–24:00. Closed Tuesdays.</div>
+<div class="badges"><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Shisha%20Bar%20%E3%81%BE%E3%81%A9%E3%81%84%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-5-1%20%E3%82%A8%E3%83%88%E3%83%A9%E3%83%B3%E3%82%BC18%E7%A7%8B%E8%91%89%E5%8E%9F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/Shisha%20Bar%20%E3%81%BE%E3%81%A9%E3%81%84%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-5-1%20%E3%82%A8%E3%83%88%E3%83%A9%E3%83%B3%E3%82%BC18%E7%A7%8B%E8%91%89%E5%8E%9F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.japanshishatimes.jp/feature/shishamatome-akiba" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-5-1 エトランゼ18秋葉原</div></article><article class="card" id="c29" data-i="29" style="--c:#4cc9f0">
+<header><div class="ct">Shisha</div></header>
+<h3>World End</h3>
+<div class="jp">World End 秋葉原</div>
+<p class="th">&#x27;Isekai&#x27; interior — built to feel like another world. Noon to 5am every day, which is the widest window of any shisha spot here.</p>
+<div class="hrs"><span>Hours</span>12:00–05:00 daily</div>
+<div class="badges"><span class="b b-a">Alcohol</span><span class="b b-s">Shisha</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=World%20End%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-7%20%E3%83%A9%E3%83%B3%E3%83%89%E3%83%97%E3%83%BC%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/World%20End%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-7%20%E3%83%A9%E3%83%B3%E3%83%89%E3%83%97%E3%83%BC%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.japanshishatimes.jp/feature/shishamatome-akiba" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田3-10-7 ランドプール秋葉原3階</div></article></div></section><section id="s3"><h2 style="--c:#ffb703">Historic Kanda <span>5</span></h2><p class="blurb">10 min south. Pre-war wooden Tokyo that survived the bombing. Completely different register, arguably the best food here.</p><div class="grid"><article class="card" id="c30" data-i="30" style="--c:#ffb703">
+<header><div class="ct">Historic Kanda</div><span class="pick">Top pick</span></header>
+<h3>Botan</h3>
+<div class="jp">ぼたん</div>
+<p class="th">Chicken sukiyaki cooked over binchotan charcoal in an iron pan, at your table, in a pre-war wooden house with tatami rooms. Designated historic building. Feels like eating in 1930.</p>
+<div class="hrs"><span>Hours</span>Roughly 11:30–21:00. Closed Sundays &amp; holidays. Reservation advisable.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%BC%E3%81%9F%E3%82%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-15" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%81%BC%E3%81%9F%E3%82%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-15%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.edo-chiyoda.jp/kandasudacho-andon.html" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田須田町1-15</div></article><article class="card" id="c31" data-i="31" style="--c:#ffb703">
+<header><div class="ct">Historic Kanda</div><span class="pick">Top pick</span></header>
+<h3>Ise-gen</h3>
+<div class="jp">いせ源</div>
+<p class="th">Founded 1830, specialists in anko (monkfish) hotpot, in a 1930 wooden building that is a designated Tokyo Historic Building. Tatami rooms, charcoal, the works. Anko year-round; river fish in summer.</p>
+<div class="hrs"><span>Hours</span>Tue-Fri 11:30–14:00 &amp; 17:00–22:00 / Sat-Sun-hol 11:30–22:00. Closed Mon; Apr–Oct also closed Sun &amp; hol.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%81%9B%E6%BA%90%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-11-1" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%81%84%E3%81%9B%E6%BA%90%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-11-1%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://r.gnavi.co.jp/7s3kjzfa0000/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田須田町1-11-1</div></article><article class="card" id="c32" data-i="32" style="--c:#ffb703">
+<header><div class="ct">Historic Kanda</div><span class="pick">Top pick</span></header>
+<h3>Kanda Matsuya</h3>
+<div class="jp">神田まつや</div>
+<p class="th">Founded 1884, in a 1925 wooden building that survived the war and the earthquake. Communal tables, hand-cut soba, sake in the afternoon. A Tokyo Selected Historic Building.</p>
+<div class="hrs"><span>Hours</span>11:00–20:00 (Sat to 19:00). Closed Sundays &amp; holidays.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-13" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-13%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="http://www.kanda-matsuya.jp/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田須田町1-13</div></article><article class="card" id="c33" data-i="33" style="--c:#ffb703">
+<header><div class="ct">Historic Kanda</div><span class="pick">Top pick</span></header>
+<h3>Kanda Yabu Soba</h3>
+<div class="jp">かんだやぶそば</div>
+<p class="th">Founded 1880. Soba served in a garden-walled wooden house; the waitresses still sing the orders across the room in a chant. Rebuilt after a 2013 fire but faithfully.</p>
+<div class="hrs"><span>Hours</span>11:30–20:00 (LO). Closed Wednesdays.</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%82%93%E3%81%A0%E3%82%84%E3%81%B6%E3%81%9D%E3%81%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%B7%A1%E8%B7%AF%E7%94%BA2-10" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%81%8B%E3%82%93%E3%81%A0%E3%82%84%E3%81%B6%E3%81%9D%E3%81%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%B7%A1%E8%B7%AF%E7%94%BA2-10%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.yabusoba.net/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田淡路町2-10</div></article><article class="card" id="c34" data-i="34" style="--c:#ffb703">
+<header><div class="ct">Historic Kanda</div><span class="pick">Top pick</span></header>
+<h3>Takemura</h3>
+<div class="jp">竹むら</div>
+<p class="th">1930 three-storey wooden sweets house with an irimoya roof — one of the most photographed buildings in central Tokyo. Age-manju and zenzai. Afternoon only.</p>
+<div class="hrs"><span>Hours</span>Roughly 11:00–20:00. Closed Sundays &amp; holidays.</div>
+<div class="badges"><span class="b b-f">Food</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E7%AB%B9%E3%82%80%E3%82%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-19" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E7%AB%B9%E3%82%80%E3%82%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-19%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://allabout.co.jp/gm/gc/220041/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田須田町1-19</div></article></div></section><section id="s4"><h2 style="--c:#52b788">Bar / craft <span>2</span></h2><p class="blurb">Craft beer and distilling under the railway arches.</p><div class="grid"><article class="card" id="c35" data-i="35" style="--c:#52b788">
+<header><div class="ct">Bar / craft</div><span class="pick">Top pick</span></header>
+<h3>Hitachino Brewing Lab (Kanda Manseibashi)</h3>
+<div class="jp">常陸野ブルーイング・ラボ 神田万世橋</div>
+<p class="th">Craft beer inside the restored 1912 Manseibashi Station viaduct arches — mAAch ecute. Red-owl Hitachino Nest on tap, trains passing overhead, brick everywhere.</p>
+<div class="hrs"><span>Hours</span>Mon-Sat 11:00–23:00 (LO 22:30) / Sun &amp; hol 11:00–21:00 (LO 20:30)</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%A9%E3%83%9C%20%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-25-4%20%E3%83%9E%E3%83%BC%E3%83%81%E3%82%A8%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%A9%E3%83%9C%20%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-25-4%20%E3%83%9E%E3%83%BC%E3%83%81%E3%82%A8%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://www.ecute.jp/maach" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田須田町1-25-4 マーチエキュート神田万世橋</div></article><article class="card" id="c36" data-i="36" style="--c:#52b788">
+<header><div class="ct">Bar / craft</div></header>
+<h3>Hitachino Brewing Akihabara</h3>
+<div class="jp">常陸野ブルーイング 秋葉原</div>
+<p class="th">Sister venue under the SEEKBASE arches with an on-site distillery — Hinomaru whisky and gin made in the room. Same block as Tokyo Video Gamers.</p>
+<div class="hrs"><span>Hours</span>11:00–22:00</div>
+<div class="badges"><span class="b b-f">Food</span><span class="b b-a">Alcohol</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%200-1" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%200-1%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://kiuchibrewery.co.jp/shop/brewing_akihabara/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田練塀町13-1 SEEKBASE 0-1</div></article></div></section><section id="s5"><h2 style="--c:#f77f00">Animal cafe <span>2</span></h2><p class="blurb">Owls and hedgehogs.</p><div class="grid"><article class="card" id="c37" data-i="37" style="--c:#f77f00">
+<header><div class="ct">Animal cafe</div><span class="pick">Top pick</span></header>
+<h3>Akiba Fukurou (Owl Cafe)</h3>
+<div class="jp">Owl Cafe アキバフクロウ</div>
+<p class="th">About 40 owls, including rare species. Reservation-only, small groups, ~1 hour, deliberately low-volume and calm. Widely rated the best-run owl cafe in Tokyo.</p>
+<div class="hrs"><span>Hours</span>Approx 12:00–18:00/19:00, varies daily. Closed Tuesdays. Reservation required.</div>
+<div class="badges"><span class="b b-n">No food or drink service</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Owl%20Cafe%20%E3%82%A2%E3%82%AD%E3%83%90%E3%83%95%E3%82%AF%E3%83%AD%E3%82%A6%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA67%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F%E3%83%93%E3%83%AB7F" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/Owl%20Cafe%20%E3%82%A2%E3%82%AD%E3%83%90%E3%83%95%E3%82%AF%E3%83%AD%E3%82%A6%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA67%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F%E3%83%93%E3%83%AB7F%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://akiba2960.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区神田練塀町67 セントラル秋葉原ビル7F</div></article><article class="card" id="c38" data-i="38" style="--c:#f77f00">
+<header><div class="ct">Animal cafe</div></header>
+<h3>Rabbit &amp; Hedgehog Paradise Akihabara</h3>
+<div class="jp">うさぎといっしょ / ハリネズミパラダイス 秋葉原</div>
+<p class="th">Hedgehogs and rabbits, in the Coo&amp;RIKU building. Cat Cafe Sorarikuya is one floor up in the same block.</p>
+<div class="hrs"><span>Hours</span>Daytime into early evening; varies.</div>
+<div class="badges"><span class="b b-n">No food or drink service</span></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%95%E3%81%8E%E3%81%A8%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%20/%20%E3%83%8F%E3%83%AA%E3%83%8D%E3%82%BA%E3%83%9F%E3%83%91%E3%83%A9%E3%83%80%E3%82%A4%E3%82%B9%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-10" target="_blank" rel="noopener">Google Maps</a><a href="https://www.google.com/maps/search/%E3%81%86%E3%81%95%E3%81%8E%E3%81%A8%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%20/%20%E3%83%8F%E3%83%AA%E3%83%8D%E3%82%BA%E3%83%9F%E3%83%91%E3%83%A9%E3%83%80%E3%82%A4%E3%82%B9%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-10%20%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Photos</a><a href="https://animalcafes.com/" target="_blank" rel="noopener">Source</a></div>
+<div class="addr">東京都千代田区外神田4-4-10</div></article></div></section>
+<footer>Built 2026-08-28. Concafe hours move around constantly and small shops close without notice, so treat evening hours as approximate and check the shop's X account the day of. The Kanda historic restaurants are the reliable ones.</footer>
+</div>
+<script>
+const P = [{"i": 0, "lat": 35.697865, "lng": 139.770386, "n": "Final Fantasy XIV Eorzea Cafe", "jp": "FINAL FANTASY EORZEA CAFE", "c": "#ff4d6d", "cat": "Themed venue", "h": "Daily 10:45–23:00, 90-minute seatings. ¥1,200 cover incl. 1 drink + coaster.", "g": "https://www.google.com/maps/search/?api=1&query=FINAL%20FANTASY%20EORZEA%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-1-10%20%E3%83%91%E3%82%BB%E3%83%A9%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84AKIBA%E3%83%9E%E3%83%AB%E3%83%81%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%86%E3%82%A4%E3%83%B3%E3%83%A1%E3%83%B3%E3%83%882F"}, {"i": 1, "lat": 35.701408, "lng": 139.77063, "n": "Little TGV (Railway Izakaya)", "jp": "鉄道居酒屋 LittleTGV", "c": "#ff4d6d", "cat": "Themed venue", "h": "Roughly Tue/Wed–Fri 18:00–22:00-ish, Sat 16:00–, Sun 12:00–. Closed Mon. Sources disagree — check X before going.", "g": "https://www.google.com/maps/search/?api=1&query=%E9%89%84%E9%81%93%E5%B1%85%E9%85%92%E5%B1%8B%20LittleTGV%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-5%20%E3%82%A4%E3%82%B5%E3%83%9F%E3%83%A4%E7%AC%AC3%E3%83%93%E3%83%AB4F"}, {"i": 2, "lat": 35.702084, "lng": 139.775101, "n": "MOGRA", "jp": "MOGRA", "c": "#ff4d6d", "cat": "Themed venue", "h": "Weekdays & Sun 18:00–23:00 / Fri-Sat 18:00–05:00. ~¥1,300 + 1 drink.", "g": "https://www.google.com/maps/search/?api=1&query=MOGRA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E7%A7%8B%E8%91%89%E5%8E%9F3-11%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E"}, {"i": 3, "lat": 35.698383, "lng": 139.770554, "n": "Ninja Cafe Shinobazu (Akihabara Manseijo)", "jp": "忍者喫茶 不忍カフェ 秋葉原万世城", "c": "#ff4d6d", "cat": "Themed venue", "h": "Weekdays 16:00–22:00 / Sat-Sun-hol 13:00–22:00 (LO 30 min before). Closed Mondays.", "g": "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E8%80%85%E5%96%AB%E8%8C%B6%20%E4%B8%8D%E5%BF%8D%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%E4%B8%87%E4%B8%96%E5%9F%8E%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-2-3%20%E5%9C%9F%E5%B1%8B%E3%83%93%E3%83%AB2F%E3%80%9C4F"}, {"i": 4, "lat": 35.70071, "lng": 139.774033, "n": "Tokyo Video Gamers", "jp": "TOKYO VIDEO GAMERS", "c": "#ff4d6d", "cat": "Themed venue", "h": "11:00–23:00 (LO 22:30)", "g": "https://www.google.com/maps/search/?api=1&query=TOKYO%20VIDEO%20GAMERS%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%201-9"}, {"i": 5, "lat": 35.699596, "lng": 139.771042, "n": "Akiba Guild", "jp": "アキバギルド", "c": "#ff4d6d", "cat": "Themed venue", "h": "Weekdays 15:00–23:00 / Weekends 11:00–23:00", "g": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AD%E3%83%90%E3%82%AE%E3%83%AB%E3%83%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-6%20%E5%B0%8F%E6%9A%AE%E3%83%93%E3%83%AB4F"}, {"i": 6, "lat": 35.701061, "lng": 139.771332, "n": "Casino Quest", "jp": "カジノクエスト", "c": "#ff4d6d", "cat": "Themed venue", "h": "Weekdays 17:00–23:00 / Sat 13:00–23:00 / Sun 13:00–22:30", "g": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%82%B8%E3%83%8E%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-14-9%20%E7%AC%AC26%E6%9D%B1%E3%83%93%E3%83%AB7F"}, {"i": 7, "lat": 35.702061, "lng": 139.769791, "n": "Takamari Laboratory", "jp": "高まり研究所", "c": "#ff4d6d", "cat": "Themed venue", "h": "18:00–23:00 / Fri-Sun & hol 18:00–05:00", "g": "https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E3%81%BE%E3%82%8A%E7%A0%94%E7%A9%B6%E6%89%80%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-6-17%20%E8%8F%8A%E5%9C%B0%E3%83%93%E3%83%AB1%E9%9A%8E"}, {"i": 8, "lat": 35.699863, "lng": 139.769943, "n": "Chuunibyou Kissa PIERROT", "jp": "厨二病喫茶 PIERROT", "c": "#c77dff", "cat": "Concept cafe", "h": "14:00–23:00. Closed Mondays.", "g": "https://www.google.com/maps/search/?api=1&query=%E5%8E%A8%E4%BA%8C%E7%97%85%E5%96%AB%E8%8C%B6%20PIERROT%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-15%20%E7%AE%B8%E5%8B%9D%E3%83%93%E3%83%AB5%E9%9A%8E"}, {"i": 9, "lat": 35.701893, "lng": 139.771317, "n": "Cure Maid Cafe", "jp": "CURE MAID CAFE", "c": "#c77dff", "cat": "Concept cafe", "h": "Mon-Sat 11:00–20:00 / Sun & hol 11:00–19:00", "g": "https://www.google.com/maps/search/?api=1&query=CURE%20MAID%20CAFE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-15-5%20%E3%82%B8%E3%83%BC%E3%82%B9%E3%83%88%E3%82%A2%E3%83%BB%E3%82%A2%E3%82%AD%E3%83%906F"}, {"i": 10, "lat": 35.705013, "lng": 139.772812, "n": "Luna Paradox (Main)", "jp": "ルナパラドックス 本館", "c": "#c77dff", "cat": "Concept cafe", "h": "17:00–23:00 (irregular). Closed Wednesdays.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%83%8A%E3%83%91%E3%83%A9%E3%83%89%E3%83%83%E3%82%AF%E3%82%B9%20%E6%9C%AC%E9%A4%A8%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B05-4-5"}, {"i": 11, "lat": 35.702122, "lng": 139.771866, "n": "Mononopu (Sengoku Maid Cafe & Bar)", "jp": "戦国メイドカフェ&バー もののぷ", "c": "#c77dff", "cat": "Concept cafe", "h": "Mon-Tue 14:00–21:30 / Wed-Fri 14:00–22:30 / Sat & hol 12:00–22:30 / Sun 12:00–21:30", "g": "https://www.google.com/maps/search/?api=1&query=%E6%88%A6%E5%9B%BD%E3%83%A1%E3%82%A4%E3%83%89%E3%82%AB%E3%83%95%E3%82%A7%26%E3%83%90%E3%83%BC%20%E3%82%82%E3%81%AE%E3%81%AE%E3%81%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-6-2%20%E3%81%84%E3%81%99%E3%82%9E%E3%83%93%E3%83%AB5%E9%9A%8E"}, {"i": 12, "lat": 35.700043, "lng": 139.775024, "n": "Zange no Jikan Desu (Confession Time)", "jp": "懺悔の時間です", "c": "#c77dff", "cat": "Concept cafe", "h": "17:00–25:00 (1am). Open year-round.", "g": "https://www.google.com/maps/search/?api=1&query=%E6%87%BA%E6%82%94%E3%81%AE%E6%99%82%E9%96%93%E3%81%A7%E3%81%99%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA17-3%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%A6%99%E8%A6%8B%E5%B1%8B%E3%83%93%E3%83%AB2F"}, {"i": 13, "lat": 35.699604, "lng": 139.770737, "n": "@home cafe (main branch)", "jp": "@ほぉ~むカフェ 本店", "c": "#c77dff", "cat": "Concept cafe", "h": "Mon-Fri 11:30–22:00 / Sat-Sun-hol 10:30–22:00. Open year-round.", "g": "https://www.google.com/maps/search/?api=1&query=%40%E3%81%BB%E3%81%89~%E3%82%80%E3%82%AB%E3%83%95%E3%82%A7%20%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-11-4%20%E3%83%9F%E3%83%84%E3%83%AF%E3%83%93%E3%83%AB3F%E2%80%937F"}, {"i": 14, "lat": 35.700176, "lng": 139.770386, "n": "Bunny's Guild", "jp": "Bunny's Guild", "c": "#c77dff", "cat": "Concept cafe", "h": "Sun-Thu 17:00–24:00 / Fri-Sat 17:00–05:00", "g": "https://www.google.com/maps/search/?api=1&query=Bunny%27s%20Guild%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%205F"}, {"i": 15, "lat": 35.700199, "lng": 139.772049, "n": "Cafe & Bar WANTED", "jp": "cafe & bar WANTED", "c": "#c77dff", "cat": "Concept cafe", "h": "17:00–05:00 daily, no closing day", "g": "https://www.google.com/maps/search/?api=1&query=cafe%20%26%20bar%20WANTED%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-6%20AKIBA426%E3%83%93%E3%83%AB5%E9%9A%8E"}, {"i": 16, "lat": 35.700077, "lng": 139.772034, "n": "Like a Doll", "jp": "Like a Doll", "c": "#c77dff", "cat": "Concept cafe", "h": "Weekdays 17:00–23:00 / Weekends 15:00–23:00", "g": "https://www.google.com/maps/search/?api=1&query=Like%20a%20Doll%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E"}, {"i": 17, "lat": 35.698486, "lng": 139.77034, "n": "Lung Lung", "jp": "龍龍 -ロンロン-", "c": "#c77dff", "cat": "Concept cafe", "h": "Weekdays 17:00–23:00 / Weekends 15:00–23:00", "g": "https://www.google.com/maps/search/?api=1&query=%E9%BE%8D%E9%BE%8D%20-%E3%83%AD%E3%83%B3%E3%83%AD%E3%83%B3-%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B01-3-5%20%E7%AC%AC%E4%BA%8C%E4%B8%AD%E6%9D%91%E3%83%93%E3%83%AB2%E9%9A%8E"}, {"i": 18, "lat": 35.700077, "lng": 139.772034, "n": "Magical Lollipop", "jp": "マジカルロリポップ", "c": "#c77dff", "cat": "Concept cafe", "h": "Weekdays 17:00–23:00 / Weekends 15:00–23:00", "g": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%AD%E3%83%AA%E3%83%9D%E3%83%83%E3%83%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-2-7%20TIT%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E"}, {"i": 19, "lat": 35.701965, "lng": 139.771362, "n": "Maidreamin (Akihabara main)", "jp": "めいどりーみん 秋葉原本店", "c": "#c77dff", "cat": "Concept cafe", "h": "Roughly 11:00–23:00 daily.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%82%81%E3%81%84%E3%81%A9%E3%82%8A%E3%83%BC%E3%81%BF%E3%82%93%20%E7%A7%8B%E8%91%89%E5%8E%9F%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-17%20%E4%BD%8F%E5%90%89%E3%83%93%E3%83%AB7F"}, {"i": 20, "lat": 35.701199, "lng": 139.772141, "n": "Mermaid Akihabara", "jp": "マーメイド秋葉原", "c": "#c77dff", "cat": "Concept cafe", "h": "Evening into late night; varies. Check X (@mermaid_bar).", "g": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%BC%E3%83%A1%E3%82%A4%E3%83%89%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB9F"}, {"i": 21, "lat": 35.70031, "lng": 139.775299, "n": "Prison Cafe Akihabara", "jp": "プリズンカフェ 秋葉原", "c": "#c77dff", "cat": "Concept cafe", "h": "18:00–25:00 daily", "g": "https://www.google.com/maps/search/?api=1&query=%E3%83%97%E3%83%AA%E3%82%BA%E3%83%B3%E3%82%AB%E3%83%95%E3%82%A7%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA%20%E6%9D%BE%E5%B1%8B%E3%83%93%E3%83%AB3F"}, {"i": 22, "lat": 35.700176, "lng": 139.770386, "n": "Witches Garden", "jp": "ウィッチズガーデン", "c": "#c77dff", "cat": "Concept cafe", "h": "Mon-Fri 17:00–05:00 / Sat 13:00–05:00 / Sun until 22:00", "g": "https://www.google.com/maps/search/?api=1&query=%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-1-10%20OAK%20akihabara%204%E9%9A%8E"}, {"i": 23, "lat": 35.701199, "lng": 139.772141, "n": "Yuuyuu Yashiki (Haunted Mansion)", "jp": "幽遊屋敷", "c": "#c77dff", "cat": "Concept cafe", "h": "16:00–25:00, no closing day", "g": "https://www.google.com/maps/search/?api=1&query=%E5%B9%BD%E9%81%8A%E5%B1%8B%E6%95%B7%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-7%20MT%E3%83%93%E3%83%AB%E5%9C%B0%E4%B8%8B1%E9%9A%8E"}, {"i": 24, "lat": 35.702843, "lng": 139.770447, "n": "Kemuri Chudoku (Maid Shisha)", "jp": "けむりちゅーどく 秋葉原シーシャ", "c": "#4cc9f0", "cat": "Shisha", "h": "Mon-Fri 16:00–05:00 / Sat-Sun 14:00–05:00", "g": "https://www.google.com/maps/search/?api=1&query=%E3%81%91%E3%82%80%E3%82%8A%E3%81%A1%E3%82%85%E3%83%BC%E3%81%A9%E3%81%8F%20%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%B7%E3%83%BC%E3%82%B7%E3%83%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-8%20DB%E6%9C%AB%E5%BA%83%E7%94%BA2F"}, {"i": 25, "lat": 35.702404, "lng": 139.771484, "n": "Anipoli Akihabara", "jp": "アニポリ秋葉原", "c": "#4cc9f0", "cat": "Shisha", "h": "19:00–06:00 daily", "g": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%9D%E3%83%AA%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-16-13%20FT%E3%83%93%E3%83%AB5%E9%9A%8E"}, {"i": 26, "lat": 35.701214, "lng": 139.771759, "n": "C.STAND Akihabara", "jp": "C.STAND 秋葉原店", "c": "#4cc9f0", "cat": "Shisha", "h": "13:00–05:00 daily", "g": "https://www.google.com/maps/search/?api=1&query=C.STAND%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-2%20HULIC%EF%BC%86New%20AKIHABARA%208F"}, {"i": 27, "lat": 35.70224, "lng": 139.770096, "n": "Kemuri Lab Akihabara", "jp": "Shisha Cafe & Lounge KEMURI LAB", "c": "#4cc9f0", "cat": "Shisha", "h": "13:00–24:00 daily", "g": "https://www.google.com/maps/search/?api=1&query=Shisha%20Cafe%20%26%20Lounge%20KEMURI%20LAB%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-7-2%20%E3%83%A9%E3%83%86%E3%82%A3%E3%82%B9%E3%83%87%E3%83%A5%E3%82%AA%E6%9C%AB%E5%BA%831F"}, {"i": 28, "lat": 35.701588, "lng": 139.76944, "n": "Shisha Bar Madoi", "jp": "Shisha Bar まどい 秋葉原", "c": "#4cc9f0", "cat": "Shisha", "h": "Wed-Sat 17:00–04:00 / Sun 15:00–24:00. Closed Tuesdays.", "g": "https://www.google.com/maps/search/?api=1&query=Shisha%20Bar%20%E3%81%BE%E3%81%A9%E3%81%84%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-5-1%20%E3%82%A8%E3%83%88%E3%83%A9%E3%83%B3%E3%82%BC18%E7%A7%8B%E8%91%89%E5%8E%9F"}, {"i": 29, "lat": 35.701344, "lng": 139.770905, "n": "World End", "jp": "World End 秋葉原", "c": "#4cc9f0", "cat": "Shisha", "h": "12:00–05:00 daily", "g": "https://www.google.com/maps/search/?api=1&query=World%20End%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B03-10-7%20%E3%83%A9%E3%83%B3%E3%83%89%E3%83%97%E3%83%BC%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F3%E9%9A%8E"}, {"i": 30, "lat": 35.696365, "lng": 139.768738, "n": "Botan", "jp": "ぼたん", "c": "#ffb703", "cat": "Historic Kanda", "h": "Roughly 11:30–21:00. Closed Sundays & holidays. Reservation advisable.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%81%BC%E3%81%9F%E3%82%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-15"}, {"i": 31, "lat": 35.696434, "lng": 139.76918, "n": "Ise-gen", "jp": "いせ源", "c": "#ffb703", "cat": "Historic Kanda", "h": "Tue-Fri 11:30–14:00 & 17:00–22:00 / Sat-Sun-hol 11:30–22:00. Closed Mon; Apr–Oct also closed Sun & hol.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%81%9B%E6%BA%90%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-11-1"}, {"i": 32, "lat": 35.696186, "lng": 139.768829, "n": "Kanda Matsuya", "jp": "神田まつや", "c": "#ffb703", "cat": "Historic Kanda", "h": "11:00–20:00 (Sat to 19:00). Closed Sundays & holidays.", "g": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E7%94%B0%E3%81%BE%E3%81%A4%E3%82%84%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-13"}, {"i": 33, "lat": 35.697235, "lng": 139.768494, "n": "Kanda Yabu Soba", "jp": "かんだやぶそば", "c": "#ffb703", "cat": "Historic Kanda", "h": "11:30–20:00 (LO). Closed Wednesdays.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%82%93%E3%81%A0%E3%82%84%E3%81%B6%E3%81%9D%E3%81%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E6%B7%A1%E8%B7%AF%E7%94%BA2-10"}, {"i": 34, "lat": 35.696804, "lng": 139.768936, "n": "Takemura", "jp": "竹むら", "c": "#ffb703", "cat": "Historic Kanda", "h": "Roughly 11:00–20:00. Closed Sundays & holidays.", "g": "https://www.google.com/maps/search/?api=1&query=%E7%AB%B9%E3%82%80%E3%82%89%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-19"}, {"i": 35, "lat": 35.697353, "lng": 139.769943, "n": "Hitachino Brewing Lab (Kanda Manseibashi)", "jp": "常陸野ブルーイング・ラボ 神田万世橋", "c": "#52b788", "cat": "Bar / craft", "h": "Mon-Sat 11:00–23:00 (LO 22:30) / Sun & hol 11:00–21:00 (LO 20:30)", "g": "https://www.google.com/maps/search/?api=1&query=%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%A9%E3%83%9C%20%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E9%A0%88%E7%94%B0%E7%94%BA1-25-4%20%E3%83%9E%E3%83%BC%E3%83%81%E3%82%A8%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E7%A5%9E%E7%94%B0%E4%B8%87%E4%B8%96%E6%A9%8B"}, {"i": 36, "lat": 35.70071, "lng": 139.774033, "n": "Hitachino Brewing Akihabara", "jp": "常陸野ブルーイング 秋葉原", "c": "#52b788", "cat": "Bar / craft", "h": "11:00–22:00", "g": "https://www.google.com/maps/search/?api=1&query=%E5%B8%B8%E9%99%B8%E9%87%8E%E3%83%96%E3%83%AB%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA13-1%20SEEKBASE%200-1"}, {"i": 37, "lat": 35.700974, "lng": 139.774765, "n": "Akiba Fukurou (Owl Cafe)", "jp": "Owl Cafe アキバフクロウ", "c": "#f77f00", "cat": "Animal cafe", "h": "Approx 12:00–18:00/19:00, varies daily. Closed Tuesdays. Reservation required.", "g": "https://www.google.com/maps/search/?api=1&query=Owl%20Cafe%20%E3%82%A2%E3%82%AD%E3%83%90%E3%83%95%E3%82%AF%E3%83%AD%E3%82%A6%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA67%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E7%A7%8B%E8%91%89%E5%8E%9F%E3%83%93%E3%83%AB7F"}, {"i": 38, "lat": 35.701023, "lng": 139.771866, "n": "Rabbit & Hedgehog Paradise Akihabara", "jp": "うさぎといっしょ / ハリネズミパラダイス 秋葉原", "c": "#f77f00", "cat": "Animal cafe", "h": "Daytime into early evening; varies.", "g": "https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%95%E3%81%8E%E3%81%A8%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%20/%20%E3%83%8F%E3%83%AA%E3%83%8D%E3%82%BA%E3%83%9F%E3%83%91%E3%83%A9%E3%83%80%E3%82%A4%E3%82%B9%20%E7%A7%8B%E8%91%89%E5%8E%9F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E5%A4%96%E7%A5%9E%E7%94%B04-4-10"}];
+const map = L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+ {maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+map.fitBounds(L.latLngBounds(P.map(p=>[p.lat,p.lng])).extend([35.69847,139.77313]),{padding:[45,45],maxZoom:17});
+L.marker([35.69847,139.77313],{icon:L.divIcon({className:'',iconSize:[13,13],
+ html:'<div style="width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #0b0b12;box-shadow:0 0 0 2px #fff"></div>'})})
+ .addTo(map).bindPopup('<b>Akihabara Station</b>');
+const ms = {};
+P.forEach(p=>{
+ const m = L.circleMarker([p.lat,p.lng],{radius:8,color:'#0b0b12',weight:2,fillColor:p.c,fillOpacity:1}).addTo(map);
+ m.bindPopup('<b>'+p.n+'</b><br><span style="color:#a29db5">'+p.jp+'</span><br><span style="color:'+p.c+'">'+p.cat+'</span><br>'+p.h+'<br><a href="'+p.g+'" target="_blank">Open in Google Maps</a>');
+ m.on('click',()=>{document.querySelectorAll('.card').forEach(c=>c.classList.remove('hi'));
+   const el=document.getElementById('c'+p.i); el.classList.add('hi');
+   el.scrollIntoView({behavior:'smooth',block:'center'});});
+ ms[p.i]=m;
+});
+document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('mouseenter',()=>{const m=ms[c.dataset.i]; if(m) m.setRadius(13);});
+ c.addEventListener('mouseleave',()=>{const m=ms[c.dataset.i]; if(m) m.setRadius(8);});
+});
+</script></body></html>
