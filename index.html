@@ -89,7 +89,7 @@ footer{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22p
 <p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a convent, a bathhouse, a detective agency. Tap a pin, or filter by what you actually want.</p>
 <div id="map"></div>
 <div class="legend"><span class="lg"><i style="background:#ff4d6d"></i>Themed venue</span><span class="lg"><i style="background:#c77dff"></i>Concept cafe</span><span class="lg"><i style="background:#ff8fab"></i>Maid cafe</span><span class="lg"><i style="background:#7b8cff"></i>Male staff & butler</span><span class="lg"><i style="background:#f72585"></i>Idol venue</span><span class="lg"><i style="background:#2ec4b6"></i>Anisong & game bar</span><span class="lg"><i style="background:#4cc9f0"></i>Shisha</span><span class="lg"><i style="background:#f77f00"></i>Animal cafe</span><span class="lg"><i style="background:#ffb703"></i>Historic Kanda</span><span class="lg"><i style="background:#e76f51"></i>Curry & local food</span><span class="lg"><i style="background:#9bc53d"></i>Bar / craft</span></div>
-<div class="nav"><a href="#s0" style="--c:#ff4d6d">Themed venue <b>7</b></a><a href="#s1" style="--c:#c77dff">Concept cafe <b>45</b></a><a href="#s2" style="--c:#ff8fab">Maid cafe <b>12</b></a><a href="#s3" style="--c:#7b8cff">Male staff & butler <b>5</b></a><a href="#s4" style="--c:#f72585">Idol venue <b>1</b></a><a href="#s5" style="--c:#2ec4b6">Anisong & game bar <b>11</b></a><a href="#s6" style="--c:#4cc9f0">Shisha <b>11</b></a><a href="#s7" style="--c:#f77f00">Animal cafe <b>5</b></a><a href="#s8" style="--c:#ffb703">Historic Kanda <b>8</b></a><a href="#s9" style="--c:#e76f51">Curry & local food <b>1</b></a><a href="#s10" style="--c:#9bc53d">Bar / craft <b>4</b></a></div>
+<div class="nav"><a href="#s0" style="--c:#ff4d6d">Themed venue <b data-navcount="0">7</b></a><a href="#s1" style="--c:#c77dff">Concept cafe <b data-navcount="1">45</b></a><a href="#s2" style="--c:#ff8fab">Maid cafe <b data-navcount="2">12</b></a><a href="#s3" style="--c:#7b8cff">Male staff & butler <b data-navcount="3">5</b></a><a href="#s4" style="--c:#f72585">Idol venue <b data-navcount="4">1</b></a><a href="#s5" style="--c:#2ec4b6">Anisong & game bar <b data-navcount="5">11</b></a><a href="#s6" style="--c:#4cc9f0">Shisha <b data-navcount="6">11</b></a><a href="#s7" style="--c:#f77f00">Animal cafe <b data-navcount="7">5</b></a><a href="#s8" style="--c:#ffb703">Historic Kanda <b data-navcount="8">8</b></a><a href="#s9" style="--c:#e76f51">Curry & local food <b data-navcount="9">1</b></a><a href="#s10" style="--c:#9bc53d">Bar / craft <b data-navcount="10">4</b></a></div>
 <div class="filters">
 <span class="flabel">Show only</span>
 <button data-f="food">Serves food</button>
@@ -1029,6 +1029,8 @@ function apply(){
  document.querySelectorAll('.nav a').forEach(a=>{
   const sec = document.querySelector(a.getAttribute('href'));
   a.style.display = (sec && sec.classList.contains('hide')) ? 'none' : '';
+  const b = a.querySelector('[data-navcount]');
+  if(b && sec) b.textContent = sec.querySelectorAll('.card:not(.hide)').length;
  });
  document.getElementById('fcount').textContent =
    active.size ? shown + ' of ' + P.length + ' shown' : '';

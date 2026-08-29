@@ -92,7 +92,7 @@ for i, v in enumerate(d):
                  "l":v['late'],"p":v['pick']})
 
 legend = "".join(f'<span class="lg"><i style="background:{c[1]}"></i>{c[0]}</span>' for c in CATS)
-secnav = "".join(f'<a href="#s{ORDER[c[0]]}" style="--c:{c[1]}">{c[0]} <b>{len([x for x in d if x["cat"]==c[0]])}</b></a>' for c in CATS)
+secnav = "".join(f'<a href="#s{ORDER[c[0]]}" style="--c:{c[1]}">{c[0]} <b data-navcount="{ORDER[c[0]]}">{len([x for x in d if x["cat"]==c[0]])}</b></a>' for c in CATS)
 
 body_secs = []
 for c, col, blurb in CATS:
@@ -253,6 +253,8 @@ function apply(){{
  document.querySelectorAll('.nav a').forEach(a=>{{
   const sec = document.querySelector(a.getAttribute('href'));
   a.style.display = (sec && sec.classList.contains('hide')) ? 'none' : '';
+  const b = a.querySelector('[data-navcount]');
+  if(b && sec) b.textContent = sec.querySelectorAll('.card:not(.hide)').length;
  }});
  document.getElementById('fcount').textContent =
    active.size ? shown + ' of ' + P.length + ' shown' : '';
