@@ -4,15 +4,28 @@ import json, csv, html, urllib.parse
 d = json.load(open('data.json'))
 
 CATS = [
- ("Themed venue",   "#ff4d6d", "The big set-pieces. Full-build worlds you eat and drink inside."),
- ("Concept cafe",   "#c77dff", "Concafes. The signs you can't read. Ranked by how committed the theme is."),
- ("Shisha",         "#4cc9f0", "Shisha lounges, including two that are also concept cafes."),
- ("Historic Kanda", "#ffb703", "10 min south. Pre-war wooden Tokyo that survived the bombing. Completely different register, arguably the best food here."),
- ("Bar / craft",    "#52b788", "Craft beer and distilling under the railway arches."),
- ("Animal cafe",    "#f77f00", "Owls and hedgehogs."),
+ ("Themed venue",       "#ff4d6d", "The big set-pieces. Full-build worlds you eat and drink inside."),
+ ("Concept cafe",       "#c77dff", "Concafes with a real, legible theme: hospitals, prisons, convents, bathhouses, detective agencies. This is the bulk of the signs you can't read."),
+ ("Maid cafe",          "#ff8fab", "The classic format. Included because the good ones are genuinely different from each other, and a few open in the daytime."),
+ ("Male staff & butler", "#7b8cff", "Butler cafes, garcon cafes, otokonoko (crossdressing) cafes. The half of the scene English guides skip entirely."),
+ ("Idol venue",         "#f72585", "Where the staff serving you get on stage later."),
+ ("Anisong & game bar", "#2ec4b6", "Anime-song DJ bars, karaoke bars, barcades and board-game bars. Drinking, not table service."),
+ ("Shisha",             "#4cc9f0", "Shisha lounges, including four that are also concept cafes."),
+ ("Animal cafe",        "#f77f00", "Real animals: owls, cats, hedgehogs, reptiles."),
+ ("Historic Kanda",     "#ffb703", "10 min south. Pre-war wooden Tokyo that survived the bombing. Completely different register, arguably the best food here."),
+ ("Curry & local food", "#e76f51", "Akihabara is a serious curry town. This is the one to beat."),
+ ("Bar / craft",        "#9bc53d", "Craft beer, distilling and the converted railway arches."),
 ]
 ORDER = {c[0]: i for i, c in enumerate(CATS)}
 d.sort(key=lambda v: (ORDER[v['cat']], -v['pick'], v['en']))
+
+def is_late(v):
+    # "open late" = last call at or after midnight
+    h = v['hours'].lower()
+    return int(any(t in h for t in ("24:00","25:00","26:00","27:00","01:00","02:00","03:00",
+                                    "04:00","04:30","05:00","late night","–late","-late")))
+for v in d:
+    v['late'] = is_late(v)
 
 def jpline(v):
     if any('\u3040' <= ch <= '\u30ff' or '\u4e00' <= ch <= '\u9fff' for ch in v['n']):
@@ -35,8 +48,10 @@ with open('akihabara-google-my-maps-import.csv', 'w', newline='', encoding='utf-
 def esc(s): return html.escape(str(s))
 k = ['<?xml version="1.0" encoding="UTF-8"?>','<kml xmlns="http://www.opengis.net/kml/2.2"><Document>',
      '<name>Akihabara — themed cafes, bars &amp; experiences</name>']
-ICON = {"Themed venue":"ff6d4dff","Concept cafe":"ffff7dc7","Shisha":"fff0c94c",
-        "Historic Kanda":"ff03b7ff","Bar / craft":"ff88d752","Animal cafe":"ff007ff7"}
+ICON = {"Themed venue":"ff6d4dff","Concept cafe":"ffff7dc7","Maid cafe":"ffab8fff",
+        "Male staff & butler":"ffff8c7b","Idol venue":"ff8525f7","Anisong & game bar":"ffb6c42e",
+        "Shisha":"fff0c94c","Animal cafe":"ff007ff7","Historic Kanda":"ff03b7ff",
+        "Curry & local food":"ff516fe7","Bar / craft":"ff3dc59b"}
 for c,_,_ in CATS:
     k.append(f'<Style id="s{ORDER[c]}"><IconStyle><color>{ICON[c]}</color><scale>1.1</scale>'
              '<Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>')
@@ -63,7 +78,7 @@ for i, v in enumerate(d):
         badges = '<span class="b b-n">No food or drink service</span>'
     pick = '<span class="pick">Top pick</span>' if v['pick'] else ''
     photos = "https://www.google.com/maps/search/" + urllib.parse.quote(v['n'] + " " + v['addr'] + " 写真")
-    cards.append(f'''<article class="card" id="c{i}" data-i="{i}" style="--c:{col}">
+    cards.append(f'''<article class="card" id="c{i}" data-i="{i}" data-food="{v['food']}" data-booze="{v['booze']}" data-shisha="{v['shisha']}" data-late="{v['late']}" data-pick="{v['pick']}" style="--c:{col}">
 <header><div class="ct">{html.escape(v['cat'])}</div>{pick}</header>
 <h3>{html.escape(v['en'])}</h3>
 {jpline(v)}
@@ -73,7 +88,8 @@ for i, v in enumerate(d):
 <div class="links"><a href="{gmaps(v)}" target="_blank" rel="noopener">Google Maps</a><a href="{photos}" target="_blank" rel="noopener">Photos</a><a href="{html.escape(v['url'])}" target="_blank" rel="noopener">Source</a></div>
 <div class="addr">{html.escape(v['addr'])}</div></article>''')
     pins.append({"i":i,"lat":v['lat'],"lng":v['lng'],"n":v['en'],"jp":v['n'],"c":col,"cat":v['cat'],
-                 "h":v['hours'],"g":gmaps(v)})
+                 "h":v['hours'],"g":gmaps(v),"f":v['food'],"a":v['booze'],"s":v['shisha'],
+                 "l":v['late'],"p":v['pick']})
 
 legend = "".join(f'<span class="lg"><i style="background:{c[1]}"></i>{c[0]}</span>' for c in CATS)
 secnav = "".join(f'<a href="#s{ORDER[c[0]]}" style="--c:{c[1]}">{c[0]} <b>{len([x for x in d if x["cat"]==c[0]])}</b></a>' for c in CATS)
@@ -82,7 +98,7 @@ body_secs = []
 for c, col, blurb in CATS:
     items = [x for x in d if x['cat'] == c]
     idxs = [d.index(x) for x in items]
-    body_secs.append(f'<section id="s{ORDER[c]}"><h2 style="--c:{col}">{c} <span>{len(items)}</span></h2>'
+    body_secs.append(f'<section id="s{ORDER[c]}" data-sec="{ORDER[c]}"><h2 style="--c:{col}">{c} <span data-count>{len(items)}</span></h2>'
                      f'<p class="blurb">{html.escape(blurb)}</p><div class="grid">'
                      + "".join(cards[j] for j in idxs) + '</div></section>')
 
@@ -141,6 +157,15 @@ h2 span{{color:#615c78;font-size:15px;font-weight:400}}
 .note{{background:#141221;border:1px solid #262336;border-radius:12px;padding:20px 22px;margin:0 0 40px;color:#a29db5;font-size:14px}}
 .note h3{{margin:0 0 9px;color:#e9e6f0;font-size:15.5px}}
 .note ol{{margin:9px 0 0;padding-left:20px}} .note li{{margin-bottom:7px}}
+.filters{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px}}
+.filters button{{font:inherit;font-size:13.5px;cursor:pointer;background:#141221;color:#a29db5;
+ border:1px solid #2b2740;padding:8px 14px;border-radius:20px}}
+.filters button:hover{{background:#1c1930;color:#e9e6f0}}
+.filters button.on{{background:#e9e6f0;color:#0b0b12;border-color:#e9e6f0;font-weight:600}}
+.filters .flabel{{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#615c78;
+ font-weight:700;margin-right:2px}}
+#fcount{{font-size:13px;color:#7d7793;margin-left:auto}}
+section.hide,.card.hide{{display:none}}
 .dl{{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}}
 .dl a{{display:block;text-decoration:none;background:#221f36;color:#e9e6f0;padding:10px 15px;border-radius:9px;
  font-size:14px;font-weight:600;border:1px solid #2b2740}}
@@ -164,10 +189,21 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 </style>
 <div class="wrap">
 <h1>Akihabara: <em>what all those signs actually say</em></h1>
-<p class="sub">{len(d)} venues, all verified open as of August 2026. Sorted by how committed the theme is, not by rating. Every closed-down famous one has been stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b> and <b>Niku no Mansei</b> are all gone, despite still being all over the blogs).</p>
+<p class="sub">{len(d)} venues, all checked as still open in August 2026. Sorted by how committed the theme is, not by rating. Every closed-down famous one has been stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b>, <b>Niku no Mansei</b> and the <b>Square Enix Cafe</b> are all gone, despite still being all over the blogs and still showing up on Yelp).</p>
+<p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a convent, a bathhouse, a detective agency. Tap a pin, or filter by what you actually want.</p>
 <div id="map"></div>
 <div class="legend">{legend}</div>
 <div class="nav">{secnav}</div>
+<div class="filters">
+<span class="flabel">Show only</span>
+<button data-f="food">Serves food</button>
+<button data-f="booze">Alcohol</button>
+<button data-f="shisha">Shisha</button>
+<button data-f="late">Open past midnight</button>
+<button data-f="pick">Top picks</button>
+<button data-f="reset" class="on">All {len(d)}</button>
+<span id="fcount"></span>
+</div>
 <div class="note"><h3>Get these as pins in your own Google Maps</h3>
 <p style="margin:0 0 12px">Easiest on a laptop, then it syncs to your phone. Grab a file:</p>
 <div class="dl"><a href="akihabara-map.kml" download>Download KML <span>pre-grouped by category</span></a><a href="akihabara-google-my-maps-import.csv" download>Download CSV <span>full data, all columns</span></a></div>
@@ -178,7 +214,7 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 </ol>
 <p style="margin:12px 0 0">It then shows up under <b>Saved → Maps</b> in the Google Maps phone app, pin by pin, with hours and theme in each pin. Or just use the map above and tap <b>Google Maps</b> on any card for directions.</p></div>
 {"".join(body_secs)}
-<footer>Built 2026-08-28. Concafe hours move around constantly and small shops close without notice, so treat evening hours as approximate and check the shop's X account the day of. The Kanda historic restaurants are the reliable ones.</footer>
+<footer>Built 2026-08-29. Concafe hours move around constantly and small shops close without notice, so treat evening hours as approximate and check the shop's X account the day of. The Kanda historic restaurants and the arch developments are the reliable ones. Pins are placed from the street address, so they are accurate to the building, not the floor: almost everything here is on the 3rd to 8th floor of a narrow building, and the sign at street level is the only clue.</footer>
 </div>
 <script>
 const P = {json.dumps(pins, ensure_ascii=False)};
@@ -198,10 +234,43 @@ P.forEach(p=>{{
    el.scrollIntoView({{behavior:'smooth',block:'center'}});}});
  ms[p.i]=m;
 }});
+const active = new Set();
+const btns = document.querySelectorAll('.filters button');
+function apply(){{
+ let shown = 0;
+ document.querySelectorAll('.card').forEach(c=>{{
+  const ok = [...active].every(k=>c.dataset[k]==='1');
+  c.classList.toggle('hide', !ok);
+  if(ok) shown++;
+  const m = ms[c.dataset.i];
+  if(m){{ ok ? m.addTo(map) : map.removeLayer(m); }}
+ }});
+ document.querySelectorAll('section[data-sec]').forEach(sec=>{{
+  const vis = sec.querySelectorAll('.card:not(.hide)').length;
+  sec.classList.toggle('hide', vis===0);
+  const n = sec.querySelector('[data-count]'); if(n) n.textContent = vis;
+ }});
+ document.querySelectorAll('.nav a').forEach(a=>{{
+  const sec = document.querySelector(a.getAttribute('href'));
+  a.style.display = (sec && sec.classList.contains('hide')) ? 'none' : '';
+ }});
+ document.getElementById('fcount').textContent =
+   active.size ? shown + ' of ' + P.length + ' shown' : '';
+ btns.forEach(b=>b.classList.toggle('on',
+   b.dataset.f==='reset' ? active.size===0 : active.has(b.dataset.f)));
+}}
+btns.forEach(b=>b.addEventListener('click',()=>{{
+ const k = b.dataset.f;
+ if(k==='reset') active.clear();
+ else active.has(k) ? active.delete(k) : active.add(k);
+ apply();
+}}));
+apply();
+
 document.querySelectorAll('.card').forEach(c=>{{
  c.addEventListener('mouseenter',()=>{{const m=ms[c.dataset.i]; if(m) m.setRadius(13);}});
  c.addEventListener('mouseleave',()=>{{const m=ms[c.dataset.i]; if(m) m.setRadius(8);}});
 }});
 </script></body></html>'''
-open('akihabara-experiences.html','w',encoding='utf-8').write(HTML)
+open('index.html','w',encoding='utf-8').write(HTML)
 print("ok", len(d), "venues")
