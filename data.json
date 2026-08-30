@@ -2030,5 +2030,37 @@
   "lat": 35.695724,
   "lng": 139.757355,
   "geoq": "東京都千代田区神田神保町2-3"
+ },
+ {
+  "n": "PINK DRAGON 秋葉原",
+  "en": "Pink Dragon (Shisha Concafe)",
+  "cat": "Shisha",
+  "theme": "Shisha crossed with an entertainment concept cafe — the cast build your pipe and there are stage bits through the night. Chinese-dragon pink fit-out.",
+  "addr": "東京都千代田区外神田4-6-10 ワンサードレジデンス2F",
+  "hours": "18:00–24:00 daily, holidays included",
+  "food": 1,
+  "booze": 1,
+  "shisha": 1,
+  "pick": 1,
+  "url": "https://www.pinkdragon.moe/",
+  "lat": 35.701935,
+  "lng": 139.772003,
+  "geoq": "東京都千代田区外神田4-6-10"
+ },
+ {
+  "n": "CHILL煙GEL 秋葉原",
+  "en": "Chill-en-gel (Rooftop Shisha)",
+  "cat": "Shisha",
+  "theme": "Shisha bar with a rooftop terrace right opposite Akihabara UDX, two minutes from the station. Open from noon to 5am, the widest window of any shisha place here, and the only one where you can smoke outdoors.",
+  "addr": "東京都千代田区外神田4-2-6 Akiba426ビル7F",
+  "hours": "12:00–05:00 daily",
+  "food": 1,
+  "booze": 1,
+  "shisha": 1,
+  "pick": 1,
+  "url": "https://www.japanshishatimes.jp/shishacafe/chill-angel",
+  "lat": 35.700199,
+  "lng": 139.772049,
+  "geoq": "東京都千代田区外神田4-2-6"
  }
 ]

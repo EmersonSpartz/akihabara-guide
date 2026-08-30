@@ -505,11 +505,21 @@ HAS: Food · Alcohol
 東京都千代田区外神田4-14-1 秋葉原UDX 4F</description><Point><coordinates>139.772049,35.699703,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Shisha</name>
+<Placemark><name>Chill-en-gel (Rooftop Shisha)</name><styleUrl>#s6</styleUrl><description>Shisha bar with a rooftop terrace right opposite Akihabara UDX, two minutes from the station. Open from noon to 5am, the widest window of any shisha place here, and the only one where you can smoke outdoors.
+
+HOURS: 12:00–05:00 daily
+HAS: Food · Alcohol · Shisha
+東京都千代田区外神田4-2-6 Akiba426ビル7F</description><Point><coordinates>139.772049,35.700199,0</coordinates></Point></Placemark>
 <Placemark><name>Kemuri Chudoku (Maid Shisha)</name><styleUrl>#s6</styleUrl><description>Shisha served by maids — the two Akihabara things fused. Claims to be the cutest shisha shop in Japan; pricing is actually below normal shisha rates. Open to 5am.
 
 HOURS: Mon-Fri 16:00–05:00 / Sat-Sun 14:00–05:00
 HAS: Food · Alcohol · Shisha
 東京都千代田区外神田3-7-8 DB末広町2F</description><Point><coordinates>139.770447,35.702843,0</coordinates></Point></Placemark>
+<Placemark><name>Pink Dragon (Shisha Concafe)</name><styleUrl>#s6</styleUrl><description>Shisha crossed with an entertainment concept cafe — the cast build your pipe and there are stage bits through the night. Chinese-dragon pink fit-out.
+
+HOURS: 18:00–24:00 daily, holidays included
+HAS: Food · Alcohol · Shisha
+東京都千代田区外神田4-6-10 ワンサードレジデンス2F</description><Point><coordinates>139.772003,35.701935,0</coordinates></Point></Placemark>
 <Placemark><name>Succubus Shisha LILITH</name><styleUrl>#s6</styleUrl><description>Succubus-themed shisha concafe — cast in horns and wings prepare the pipe. Newest of the concafe-shisha crossovers in Akiba.
 
 HOURS: Evening–late; check X account
