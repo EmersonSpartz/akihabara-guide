@@ -19,8 +19,8 @@ Kiste (2020), Granvania (2019), N3331 (2024), Niku no Mansei (2024), AKB48 Cafe
 
 ## Files
 
-- `index.html` — the page, with an interactive pin map and filters
-  (food / alcohol / shisha / open past midnight / top picks)
+- `index.html` — the page: pin map, filters (food / alcohol / shisha / open past
+  midnight / top picks), and a per-card × to remove venues (saved in localStorage)
 - `akihabara-map.kml` — import into Google My Maps, pre-grouped by category
 - `akihabara-google-my-maps-import.csv` — same data, all columns
 - `data.json` / `build.py` — source data and generator (`python3 build.py`)

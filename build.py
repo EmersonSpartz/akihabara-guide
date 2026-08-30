@@ -33,16 +33,32 @@ def jpline(v):
     return ''
 
 def gmaps(v):
-    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(v['n'] + " " + v['addr'])
+    """Name search ANCHORED at the verified coordinates, so a generic shop name
+    (EMPEROR, Pinkie, &me...) cannot drift to a same-named place elsewhere."""
+    return (f"https://www.google.com/maps/search/{urllib.parse.quote(v['n'])}"
+            f"/@{v['lat']},{v['lng']},19z")
+
+def pin(v):
+    """Pure coordinates. Cannot resolve to the wrong place, ever."""
+    return f"https://www.google.com/maps/search/?api=1&query={v['lat']},{v['lng']}"
+
+def walk(v):
+    """Walking directions straight to the coordinates."""
+    return (f"https://www.google.com/maps/dir/?api=1&destination={v['lat']},{v['lng']}"
+            f"&travelmode=walking")
+
+def slug(v):
+    import hashlib
+    return hashlib.md5(v['n'].encode('utf-8')).hexdigest()[:8]
 
 # ---------- CSV for Google My Maps import ----------
 with open('akihabara-google-my-maps-import.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f)
-    w.writerow(['Name','Latitude','Longitude','Category','Theme','Hours','Food','Alcohol','Shisha','Address','Link'])
+    w.writerow(['Name','Latitude','Longitude','Category','Theme','Hours','Food','Alcohol','Shisha','Address','Map pin','Search by name'])
     for v in d:
         w.writerow([f"{v['en']} / {v['n']}", v['lat'], v['lng'], v['cat'], v['theme'], v['hours'],
                     'Yes' if v['food'] else 'No', 'Yes' if v['booze'] else 'No',
-                    'Yes' if v['shisha'] else 'No', v['addr'], gmaps(v)])
+                    'Yes' if v['shisha'] else 'No', v['addr'], pin(v), gmaps(v)])
 
 # ---------- KML ----------
 def esc(s): return html.escape(str(s))
@@ -77,18 +93,17 @@ for i, v in enumerate(d):
     if not (v['food'] or v['booze'] or v['shisha']):
         badges = '<span class="b b-n">No food or drink service</span>'
     pick = '<span class="pick">Top pick</span>' if v['pick'] else ''
-    photos = "https://www.google.com/maps/search/" + urllib.parse.quote(v['n'] + " " + v['addr'] + " 写真")
-    cards.append(f'''<article class="card" id="c{i}" data-i="{i}" data-food="{v['food']}" data-booze="{v['booze']}" data-shisha="{v['shisha']}" data-late="{v['late']}" data-pick="{v['pick']}" style="--c:{col}">
-<header><div class="ct">{html.escape(v['cat'])}</div>{pick}</header>
+    cards.append(f'''<article class="card" id="c{i}" data-i="{i}" data-id="{slug(v)}" data-food="{v['food']}" data-booze="{v['booze']}" data-shisha="{v['shisha']}" data-late="{v['late']}" data-pick="{v['pick']}" style="--c:{col}">
+<header><div class="ct">{html.escape(v['cat'])}</div>{pick}<button class="x" title="Remove this one">&times;</button></header>
 <h3>{html.escape(v['en'])}</h3>
 {jpline(v)}
 <p class="th">{html.escape(v['theme'])}</p>
 <div class="hrs"><span>Hours</span>{html.escape(v['hours'])}</div>
 <div class="badges">{badges}</div>
-<div class="links"><a href="{gmaps(v)}" target="_blank" rel="noopener">Google Maps</a><a href="{photos}" target="_blank" rel="noopener">Photos</a><a href="{html.escape(v['url'])}" target="_blank" rel="noopener">Source</a></div>
+<div class="links"><a href="{walk(v)}" target="_blank" rel="noopener">Walk here</a><a href="{gmaps(v)}" target="_blank" rel="noopener">Look up shop</a><a href="{html.escape(v['url'])}" target="_blank" rel="noopener">Source</a></div>
 <div class="addr">{html.escape(v['addr'])}</div></article>''')
     pins.append({"i":i,"lat":v['lat'],"lng":v['lng'],"n":v['en'],"jp":v['n'],"c":col,"cat":v['cat'],
-                 "h":v['hours'],"g":gmaps(v),"f":v['food'],"a":v['booze'],"s":v['shisha'],
+                 "h":v['hours'],"g":walk(v),"gl":gmaps(v),"f":v['food'],"a":v['booze'],"s":v['shisha'],
                  "l":v['late'],"p":v['pick']})
 
 legend = "".join(f'<span class="lg"><i style="background:{c[1]}"></i>{c[0]}</span>' for c in CATS)
@@ -157,6 +172,20 @@ h2 span{{color:#615c78;font-size:15px;font-weight:400}}
 .note{{background:#141221;border:1px solid #262336;border-radius:12px;padding:20px 22px;margin:0 0 40px;color:#a29db5;font-size:14px}}
 .note h3{{margin:0 0 9px;color:#e9e6f0;font-size:15.5px}}
 .note ol{{margin:9px 0 0;padding-left:20px}} .note li{{margin-bottom:7px}}
+.card header{{position:relative}}
+.x{{font:inherit;font-size:19px;line-height:1;cursor:pointer;background:none;border:0;color:#4a4560;
+ padding:0 2px;margin-left:2px}}
+.x:hover{{color:#ff4d6d}}
+.card.gone{{opacity:.42}}
+.card.gone h3,.card.gone .th{{text-decoration:line-through}}
+.card.gone .x{{font-size:12.5px;color:#8fe0a8;font-weight:700;letter-spacing:.06em}}
+.hidebar{{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#141221;border:1px solid #2b2740;
+ border-radius:10px;padding:11px 15px;margin:0 0 26px;font-size:13.5px;color:#a29db5}}
+.hidebar.show{{display:flex}}
+.hidebar button{{font:inherit;font-size:13px;cursor:pointer;background:#221f36;color:#e9e6f0;
+ border:1px solid #2b2740;padding:6px 12px;border-radius:7px}}
+.hidebar button:hover{{background:#2f2a4a}}
+.hidebar b{{color:#e9e6f0}}
 .filters{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px}}
 .filters button{{font:inherit;font-size:13.5px;cursor:pointer;background:#141221;color:#a29db5;
  border:1px solid #2b2740;padding:8px 14px;border-radius:20px}}
@@ -189,8 +218,8 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 </style>
 <div class="wrap">
 <h1>Akihabara: <em>what all those signs actually say</em></h1>
-<p class="sub">{len(d)} venues, all checked as still open in August 2026. Sorted by how committed the theme is, not by rating. Every closed-down famous one has been stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b>, <b>Niku no Mansei</b> and the <b>Square Enix Cafe</b> are all gone, despite still being all over the blogs and still showing up on Yelp).</p>
-<p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a convent, a bathhouse, a detective agency. Tap a pin, or filter by what you actually want.</p>
+<p class="sub">{len(d)} venues in and around Akihabara. Sorted by how committed the theme is, not by rating. Closed-down famous ones are stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b>, <b>Niku no Mansei</b>, <b>AKB48 Cafe</b> and the <b>Square Enix Cafe</b> are all gone, though Yelp and Google still list some of them).</p>
+<p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a vampire parlour, a bathhouse, an android factory, a detective agency. Filter by what you actually want, and tap <b>&times;</b> on anything you've done or don't fancy &mdash; it stays gone on your phone.</p>
 <div id="map"></div>
 <div class="legend">{legend}</div>
 <div class="nav">{secnav}</div>
@@ -204,6 +233,11 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 <button data-f="reset" class="on">All {len(d)}</button>
 <span id="fcount"></span>
 </div>
+<div class="hidebar" id="hidebar">
+<span>You've removed <b id="hidn">0</b>. They stay removed on this phone.</span>
+<button id="toggleHidden">Show them</button>
+<button id="restoreAll">Restore all</button>
+</div>
 <div class="note"><h3>Get these as pins in your own Google Maps</h3>
 <p style="margin:0 0 12px">Easiest on a laptop, then it syncs to your phone. Grab a file:</p>
 <div class="dl"><a href="akihabara-map.kml" download>Download KML <span>pre-grouped by category</span></a><a href="akihabara-google-my-maps-import.csv" download>Download CSV <span>full data, all columns</span></a></div>
@@ -214,7 +248,7 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 </ol>
 <p style="margin:12px 0 0">It then shows up under <b>Saved → Maps</b> in the Google Maps phone app, pin by pin, with hours and theme in each pin. Or just use the map above and tap <b>Google Maps</b> on any card for directions.</p></div>
 {"".join(body_secs)}
-<footer>Built 2026-08-29. Concafe hours move around constantly and small shops close without notice, so treat evening hours as approximate and check the shop's X account the day of. The Kanda historic restaurants and the arch developments are the reliable ones. Pins are placed from the street address, so they are accurate to the building, not the floor: almost everything here is on the 3rd to 8th floor of a narrow building, and the sign at street level is the only clue.</footer>
+<footer>Built 2026-08-30. Concafe hours move around constantly and small shops close without notice, so treat evening hours as approximate and check the shop's X account the day of. Concafes in particular close with no notice &mdash; there was a wave of closures across Akiba through 2026 &mdash; so if you find a shutter where a card says there's a shop, hit <b>&times;</b> and it will stop showing up. <b>On the map links:</b> every pin is placed from the street address using the Japanese government geocoder, and all {len(d)} were checked by reverse-geocoding the coordinates back to an address. <b>Walk here</b> navigates to those exact coordinates, so it cannot send you to the wrong place. <b>Look up shop</b> searches the shop name centred on that spot &mdash; useful for the shop card and photos, but a very generic name can still match the wrong business, so trust <b>Walk here</b> for getting there. The Kanda historic restaurants, the curry shops and the arch developments are the reliable ones. Pins are placed from the street address, so they are accurate to the building, not the floor: almost everything here is on the 3rd to 8th floor of a narrow building, and the sign at street level is the only clue.</footer>
 </div>
 <script>
 const P = {json.dumps(pins, ensure_ascii=False)};
@@ -228,36 +262,49 @@ L.marker([35.69847,139.77313],{{icon:L.divIcon({{className:'',iconSize:[13,13],
 const ms = {{}};
 P.forEach(p=>{{
  const m = L.circleMarker([p.lat,p.lng],{{radius:8,color:'#0b0b12',weight:2,fillColor:p.c,fillOpacity:1}}).addTo(map);
- m.bindPopup('<b>'+p.n+'</b><br><span style="color:#a29db5">'+p.jp+'</span><br><span style="color:'+p.c+'">'+p.cat+'</span><br>'+p.h+'<br><a href="'+p.g+'" target="_blank">Open in Google Maps</a>');
+ m.bindPopup('<b>'+p.n+'</b><br><span style="color:#a29db5">'+p.jp+'</span><br><span style="color:'+p.c+'">'+p.cat+'</span><br>'+p.h+'<br><a href="'+p.g+'" target="_blank">Walk here</a> &middot; <a href="'+p.gl+'" target="_blank">Look up shop</a>');
  m.on('click',()=>{{document.querySelectorAll('.card').forEach(c=>c.classList.remove('hi'));
    const el=document.getElementById('c'+p.i); el.classList.add('hi');
    el.scrollIntoView({{behavior:'smooth',block:'center'}});}});
  ms[p.i]=m;
 }});
+const KEY='akiba-hidden-v1';
+let hidden=new Set(), showHidden=false;
+try{{ hidden=new Set(JSON.parse(localStorage.getItem(KEY)||'[]')); }}catch(e){{ hidden=new Set(); }}
+function save(){{ try{{ localStorage.setItem(KEY,JSON.stringify([...hidden])); }}catch(e){{}} }}
+
 const active = new Set();
 const btns = document.querySelectorAll('.filters button');
 function apply(){{
  let shown = 0;
  document.querySelectorAll('.card').forEach(c=>{{
-  const ok = [...active].every(k=>c.dataset[k]==='1');
+  const isHidden = hidden.has(c.dataset.id);
+  const passes = [...active].every(k=>c.dataset[k]==='1');
+  const ok = passes && (!isHidden || showHidden);
   c.classList.toggle('hide', !ok);
-  if(ok) shown++;
+  c.classList.toggle('gone', isHidden);
+  const xb = c.querySelector('.x');
+  if(xb) xb.innerHTML = isHidden ? 'Restore' : '&times;';
+  if(ok && !isHidden) shown++;
   const m = ms[c.dataset.i];
-  if(m){{ ok ? m.addTo(map) : map.removeLayer(m); }}
+  if(m){{ (ok && !isHidden) ? m.addTo(map) : map.removeLayer(m); }}
  }});
  document.querySelectorAll('section[data-sec]').forEach(sec=>{{
-  const vis = sec.querySelectorAll('.card:not(.hide)').length;
-  sec.classList.toggle('hide', vis===0);
+  const vis = sec.querySelectorAll('.card:not(.hide):not(.gone)').length;
+  sec.classList.toggle('hide', vis===0 && !(showHidden && sec.querySelector('.card:not(.hide)')));
   const n = sec.querySelector('[data-count]'); if(n) n.textContent = vis;
  }});
  document.querySelectorAll('.nav a').forEach(a=>{{
   const sec = document.querySelector(a.getAttribute('href'));
   a.style.display = (sec && sec.classList.contains('hide')) ? 'none' : '';
   const b = a.querySelector('[data-navcount]');
-  if(b && sec) b.textContent = sec.querySelectorAll('.card:not(.hide)').length;
+  if(b && sec) b.textContent = sec.querySelectorAll('.card:not(.hide):not(.gone)').length;
  }});
  document.getElementById('fcount').textContent =
-   active.size ? shown + ' of ' + P.length + ' shown' : '';
+   (active.size || hidden.size) ? shown + ' of ' + P.length + ' shown' : '';
+ document.getElementById('hidn').textContent = hidden.size;
+ document.getElementById('hidebar').classList.toggle('show', hidden.size>0);
+ document.getElementById('toggleHidden').textContent = showHidden ? 'Hide them again' : 'Show them';
  btns.forEach(b=>b.classList.toggle('on',
    b.dataset.f==='reset' ? active.size===0 : active.has(b.dataset.f)));
 }}
@@ -267,6 +314,16 @@ btns.forEach(b=>b.addEventListener('click',()=>{{
  else active.has(k) ? active.delete(k) : active.add(k);
  apply();
 }}));
+document.querySelectorAll('.card .x').forEach(b=>b.addEventListener('click',ev=>{{
+ ev.stopPropagation();
+ const c = b.closest('.card'), id = c.dataset.id;
+ hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+ save(); apply();
+}}));
+document.getElementById('toggleHidden').addEventListener('click',()=>{{ showHidden=!showHidden; apply(); }});
+document.getElementById('restoreAll').addEventListener('click',()=>{{
+ hidden.clear(); showHidden=false; save(); apply();
+}});
 apply();
 
 document.querySelectorAll('.card').forEach(c=>{{
