@@ -219,7 +219,7 @@ footer{{color:#57526b;font-size:13px;border-top:1px solid #262336;padding-top:22
 <div class="wrap">
 <h1>Akihabara: <em>what all those signs actually say</em></h1>
 <p class="sub">{len(d)} venues in and around Akihabara. Sorted by how committed the theme is, not by rating. Closed-down famous ones are stripped out (<b>Gundam Cafe</b>, <b>The Lock Up</b>, <b>Schatz Kiste</b>, <b>Granvania</b>, <b>N3331</b>, <b>Niku no Mansei</b>, <b>AKB48 Cafe</b> and the <b>Square Enix Cafe</b> are all gone, though Yelp and Google still list some of them).</p>
-<p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a vampire parlour, a bathhouse, an android factory, a detective agency. Filter by what you actually want, and tap <b>&times;</b> on anything you've done or don't fancy &mdash; it stays gone on your phone.</p>
+<p class="sub">Akihabara has <b>400+</b> concept cafes. These are the ones with a theme you could describe to someone: a hospital, a prison, a vampire parlour, a bathhouse, an android factory, a detective agency. Filter by what you actually want, and tap <b>&times;</b> on anything you've done or don't fancy &mdash; it stays gone on your phone. <a href="https://emersonspartz.github.io/ueno-guide/">Ueno guide is here &rarr;</a></p>
 <div id="map"></div>
 <div class="legend">{legend}</div>
 <div class="nav">{secnav}</div>
