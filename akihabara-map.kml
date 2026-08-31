@@ -13,47 +13,47 @@
 <Style id="s9"><IconStyle><color>ff516fe7</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>
 <Style id="s10"><IconStyle><color>ff3dc59b</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>
 <Folder><name>Themed venue</name>
-<Placemark><name>Final Fantasy XIV Eorzea Cafe</name><styleUrl>#s0</styleUrl><description>Official FFXIV tavern, built as the Carline Canopy from Gridania. Alchemist-potion mocktails, in-world menu, staff in character. Booking basically required.
+<Placemark><name>Final Fantasy XIV Eorzea Cafe</name><styleUrl>#s0</styleUrl><description>Built as the Carline Canopy tavern from Gridania, so you are sitting inside a specific room from the game rather than a generic tie-in. Staff in character, in-world menu, alchemist-potion drinks. Booking basically required.
 
 HOURS: Daily 10:45–23:00, 90-minute seatings. ¥1,200 cover incl. 1 drink + coaster.
 HAS: Food · Alcohol
 東京都千代田区外神田1-1-10 パセラリゾーツAKIBAマルチエンターテインメント2F</description><Point><coordinates>139.770386,35.697865,0</coordinates></Point></Placemark>
-<Placemark><name>Good Smile x Animate Cafe</name><styleUrl>#s0</styleUrl><description>Permanent licensed collab cafe run jointly by Good Smile Company and Animate. The series changes every few weeks and the whole room is redressed for it, so it is different every visit. Usually reservation-only when a popular title is running.
+<Placemark><name>Good Smile x Animate Cafe</name><styleUrl>#s0</styleUrl><description>A licensed collab cafe that redresses the entire room for a different series every few weeks, so it is a genuinely different space each visit. Reservation-only when a popular title is running.
 
 HOURS: Varies by collab; often reservation-only. Check the site before going.
 HAS: Food
 東京都千代田区外神田1-7-6 AKIBAカルチャーズZONE 5F</description><Point><coordinates>139.770294,35.699642,0</coordinates></Point></Placemark>
-<Placemark><name>Little TGV (Railway Izakaya)</name><styleUrl>#s0</styleUrl><description>Train-otaku izakaya. Interior is a rail carriage, staff are &#x27;attendants&#x27;, real railway hardware everywhere, station-announcement gags. Running since 2004.
+<Placemark><name>Little TGV (Railway Izakaya)</name><styleUrl>#s0</styleUrl><description>The room is a rail carriage — real railway hardware bolted everywhere, seats and fittings pulled from actual trains, staff working as &#x27;attendants&#x27; and running station-announcement gags over a PA. Train-otaku through and through, and running since 2004.
 
 HOURS: Roughly Tue/Wed–Fri 18:00–22:00-ish, Sat 16:00–, Sun 12:00–. Closed Mon. Sources disagree — check X before going.
 HAS: Food · Alcohol
 東京都千代田区外神田3-10-5 イサミヤ第3ビル4F</description><Point><coordinates>139.77063,35.701408,0</coordinates></Point></Placemark>
-<Placemark><name>MOGRA</name><styleUrl>#s0</styleUrl><description>Basement DJ bar/club that plays only anime songs, game music, doujin and Niconico tracks. Not a concafe — an actual club with a serious sound system. Weeknights it runs as a bar, Fri/Sat until 5am.
+<Placemark><name>MOGRA</name><styleUrl>#s0</styleUrl><description>A basement club, not a concafe: proper sound system, real DJs, and a policy of playing only anime songs, game music, doujin and Niconico tracks. Weeknights it runs quietly as a bar; Friday and Saturday it is a club until 5am.
 
 HOURS: Weekdays &amp; Sun 18:00–23:00 / Fri-Sat 18:00–05:00. ~¥1,300 + 1 drink.
 HAS: Alcohol
 東京都台東区秋葉原3-11 地下1階</description><Point><coordinates>139.775101,35.702084,0</coordinates></Point></Placemark>
-<Placemark><name>Monster Hunter Sakaba (HUNTERS BAR)</name><styleUrl>#s0</styleUrl><description>The official Capcom Monster Hunter restaurant, moved here from Shinjuku. Timber hunters-guild hall hung with weapons and monster parts, dishes plated as the in-game meals, and private karaoke rooms attached. Table charge ¥700 weekdays / ¥900 weekends, includes a badge.
+<Placemark><name>Monster Hunter Sakaba (HUNTERS BAR)</name><styleUrl>#s0</styleUrl><description>A timber hunters&#x27; guild hall hung with weapons and monster parts, dressed as the in-game tavern and licensed by Capcom to do it. Dishes arrive plated as the meals from the games, and there are private karaoke rooms off the back.
 
 HOURS: Weekdays 12:00–23:00 / Sat-Sun-hol 10:45–23:00 (90-min seatings)
 HAS: Food · Alcohol
 東京都千代田区外神田1-1-10 パセラリゾーツAKIBA 3F</description><Point><coordinates>139.770386,35.697865,0</coordinates></Point></Placemark>
-<Placemark><name>Ninja Cafe Shinobazu (Akihabara Manseijo)</name><styleUrl>#s0</styleUrl><description>Full ninja castle over 3 floors. Staff are ninja: shuriken-throwing, sword-catching, board-breaking, poi light show, matcha whisking. Closest thing in Akiba to an actual attraction you eat inside.
+<Placemark><name>Ninja Cafe Shinobazu (Akihabara Manseijo)</name><styleUrl>#s0</styleUrl><description>A ninja castle over three floors, and the staff never break character: shuriken throwing, sword catching, board breaking, a poi light show in the dark, matcha whisked at your table. The closest thing in Akiba to an actual attraction you happen to eat inside.
 
 HOURS: Weekdays 16:00–22:00 / Sat-Sun-hol 13:00–22:00 (LO 30 min before). Closed Mondays.
 HAS: Food · Alcohol
 東京都千代田区外神田1-2-3 土屋ビル2F〜4F</description><Point><coordinates>139.770554,35.698383,0</coordinates></Point></Placemark>
-<Placemark><name>Tokyo Video Gamers</name><styleUrl>#s0</styleUrl><description>Retro game bar under the railway arches, officially licensed by SNK, Sega, Arc System Works. Play Space Invaders and fighters while you eat and drink. Open from 11am so it works as a daytime spot too.
+<Placemark><name>Tokyo Video Gamers</name><styleUrl>#s0</styleUrl><description>A bar built into the railway arches with cabinets and consoles you can actually play while you drink, officially licensed by SNK, Sega and Arc System Works. Dark, low, arcade-lit. Opens at 11am, so it works in daylight too.
 
 HOURS: 11:00–23:00 (LO 22:30)
 HAS: Food · Alcohol
 東京都千代田区神田練塀町13-1 SEEKBASE 1-9</description><Point><coordinates>139.774033,35.70071,0</coordinates></Point></Placemark>
-<Placemark><name>Akiba Guild</name><styleUrl>#s0</styleUrl><description>Large casino-arcade hybrid, opens 11:00 on weekends — one of the few concept venues open in the morning.
+<Placemark><name>Akiba Guild</name><styleUrl>#s0</styleUrl><description>Big casino-and-arcade hybrid done as an adventurers&#x27; guild. Opens at 11:00 on weekends, one of very few themed rooms here you can walk into in the morning.
 
 HOURS: Weekdays 15:00–23:00 / Weekends 11:00–23:00
 HAS: Alcohol
 東京都千代田区外神田1-11-6 小暮ビル4F</description><Point><coordinates>139.771042,35.699596,0</coordinates></Point></Placemark>
-<Placemark><name>Casino Quest</name><styleUrl>#s0</styleUrl><description>Real casino tables (chips, no cash payout) dealt by maid croupiers. Blackjack, poker, roulette.
+<Placemark><name>Casino Quest</name><styleUrl>#s0</styleUrl><description>A full casino floor — blackjack, poker, roulette, real chips and no cash payout — dealt by croupiers in maid uniform. The joke is that it is played completely straight.
 
 HOURS: Weekdays 17:00–23:00 / Sat 13:00–23:00 / Sun 13:00–22:30
 HAS: Alcohol
@@ -337,7 +337,7 @@ HAS: Food · Alcohol
 東京都千代田区外神田4-4-7 MTビル地下1階</description><Point><coordinates>139.772141,35.701199,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Maid cafe</name>
-<Placemark><name>Akiba Zettai Ryouiki</name><styleUrl>#s2</styleUrl><description>Isekai maid cafe: the story is that cats repaying a human kindness have been reincarnated in girl form. Ground-floor shopfront rather than an upstairs room, which makes it the least intimidating door in Akiba to walk through cold. English menu.
+<Placemark><name>Akiba Zettai Ryouiki</name><styleUrl>#s2</styleUrl><description>Isekai framing — the cast play cats reincarnated in girl form to repay a human kindness — and unusually it sits at street level with a visible shopfront rather than up a lift, which makes it far and away the easiest door in Akiba to try cold. English menu.
 
 HOURS: 12:00–22:00 daily
 HAS: Food · Alcohol
@@ -362,12 +362,12 @@ HAS: Food · Alcohol
 HOURS: Weekdays 15:00–24:00 / Sat-Sun-hol 13:00–25:00
 HAS: Food · Alcohol
 東京都千代田区外神田1-9-11</description><Point><coordinates>139.770248,35.698715,0</coordinates></Point></Placemark>
-<Placemark><name>Classy Princess</name><styleUrl>#s2</styleUrl><description>Princess theme, open until 1am.
+<Placemark><name>Classy Princess</name><styleUrl>#s2</styleUrl><description>Princess-court theme on an upper floor, open until 1am.
 
 HOURS: 16:00–25:00
 HAS: Food · Alcohol
 東京都千代田区外神田4-4-7 MTビル5F</description><Point><coordinates>139.772141,35.701199,0</coordinates></Point></Placemark>
-<Placemark><name>Love Selection</name><styleUrl>#s2</styleUrl><description>Large classic maid cafe, big cast roster, long hours. One of the easiest to get a seat in on a busy night.
+<Placemark><name>Love Selection</name><styleUrl>#s2</styleUrl><description>A big, bright, classic maid room with a large cast rotating through, so it stays busy and easy to get into on a night when the small shops are full.
 
 HOURS: Weekdays 15:00–23:00 / Sat-Sun-hol 12:00–23:00
 HAS: Food · Alcohol
@@ -377,7 +377,7 @@ HAS: Food · Alcohol
 HOURS: 14:00–23:30
 HAS: Food · Alcohol
 東京都千代田区外神田1-9-11</description><Point><coordinates>139.770248,35.698715,0</coordinates></Point></Placemark>
-<Placemark><name>Milk Maid</name><styleUrl>#s2</styleUrl><description>Straight-down-the-middle maid cafe, open year-round to 1am.
+<Placemark><name>Milk Maid</name><styleUrl>#s2</styleUrl><description>A straight, unfussy maid room with none of the high-concept staging of its neighbours. Open year-round to 1am.
 
 HOURS: 16:00–25:00. Open year-round.
 HAS: Food · Alcohol
@@ -387,17 +387,17 @@ HAS: Food · Alcohol
 HOURS: 11:00–23:00
 HAS: Food · Alcohol
 東京都千代田区外神田1-8-3</description><Point><coordinates>139.769791,35.699375,0</coordinates></Point></Placemark>
-<Placemark><name>RoyalDrop</name><styleUrl>#s2</styleUrl><description>Royal-court theme, opened recently, so the fit-out is new and clean.
+<Placemark><name>RoyalDrop</name><styleUrl>#s2</styleUrl><description>Royal-court theme in a room that is genuinely new — clean paint, new fittings, none of the worn edges most Akiba concafes have.
 
 HOURS: Weekdays 17:00–24:00 / Sat-Sun 15:00–24:00
 HAS: Food · Alcohol
 東京都千代田区外神田4-6-10</description><Point><coordinates>139.772003,35.701935,0</coordinates></Point></Placemark>
-<Placemark><name>The Premium Maid Cafe</name><styleUrl>#s2</styleUrl><description>The upmarket end of the maid format: lounge fit-out, table service, cocktails, no shouting. Aimed at people who want the concept without the cheerleading.
+<Placemark><name>The Premium Maid Cafe</name><styleUrl>#s2</styleUrl><description>The maid format done as a lounge instead of a party: proper table service, cocktails, low light, and none of the chanting or call-and-response. For the concept without the cheerleading.
 
 HOURS: Weekdays 15:00–25:00 / Sat-Sun-hol 12:00–25:00
 HAS: Food · Alcohol
 東京都千代田区外神田3-8-3</description><Point><coordinates>139.770615,35.702335,0</coordinates></Point></Placemark>
-<Placemark><name>minette</name><styleUrl>#s2</styleUrl><description>Small, quiet, conversation-led room. Good if a loud concafe is not what you want.
+<Placemark><name>minette</name><styleUrl>#s2</styleUrl><description>Deliberately small and quiet, built around conversation rather than performance — no shouting, no chants, no stage bits. The one to pick when a loud concafe is the last thing you want.
 
 HOURS: 16:30–23:00
 HAS: Food · Alcohol
@@ -419,7 +419,7 @@ HAS: Food · Alcohol
 HOURS: Daily 18:00–23:00 / Fri-Sat 18:00–05:00
 HAS: Food · Alcohol
 東京都千代田区外神田3-7-12 イサミヤ第8ビル3F</description><Point><coordinates>139.770508,35.702385,0</coordinates></Point></Placemark>
-<Placemark><name>Emperor</name><styleUrl>#s3</styleUrl><description>Male-cast concept bar on an emperor/court theme.
+<Placemark><name>Emperor</name><styleUrl>#s3</styleUrl><description>Male-cast concept bar staged as an imperial court, on the same block as several of the women-cast rooms.
 
 HOURS: 16:00–23:00
 HAS: Food · Alcohol
@@ -436,7 +436,7 @@ HAS: Food · Alcohol
 東京都千代田区外神田3-14-4 国際ビル302</description><Point><coordinates>139.770996,35.701332,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Idol venue</name>
-<Placemark><name>Dear Stage</name><styleUrl>#s4</styleUrl><description>Live bar where the staff are trainee idols who serve you and then get on stage. Dempagumi.inc came out of this room. Ground floor is the stage (cover ~¥1,000 with a drink), bars upstairs. The most historically important venue on this list.
+<Placemark><name>Dear Stage</name><styleUrl>#s4</styleUrl><description>A cramped, loud, low-ceilinged room where the person who just brought your drink gets on the stage twenty minutes later, and the crowd knows all the calls. Stage on the ground floor, bars above. Dempagumi.inc came out of this room, which tells you the level of the trainees serving you.
 
 HOURS: Mon-Fri 18:00–22:00 / Sat-Sun-hol 17:00–22:00
 HAS: Food · Alcohol
@@ -448,7 +448,7 @@ HAS: Food · Alcohol
 HOURS: Weekdays 16:00–22:00 / Sat-Sun 13:00–22:00
 HAS: Food · Alcohol
 東京都千代田区外神田1-5-7 宝ビル5F</description><Point><coordinates>139.769485,35.69939,0</coordinates></Point></Placemark>
-<Placemark><name>Game Bar A-Button</name><styleUrl>#s5</styleUrl><description>Long-running barcade. Consoles old and new, quality over quantity, and a crowd that will actually play you. Closes irregularly — check the X account.
+<Placemark><name>Game Bar A-Button</name><styleUrl>#s5</styleUrl><description>A small dark barcade run on quality over quantity, with a regular crowd who will actually take you on rather than ignore you. Consoles old and new. Closes irregularly, so check the X account.
 
 HOURS: Mon-Sat &amp; hol 18:00–23:00 / Sun 17:00–23:00. Irregular closures.
 HAS: Food · Alcohol
@@ -458,47 +458,47 @@ HAS: Food · Alcohol
 HOURS: Weekdays 18:00–24:00 / Sat-Sun-hol 17:00–24:00
 HAS: Food · Alcohol
 東京都千代田区外神田3-1-2 明治ビル2F</description><Point><coordinates>139.769333,35.700077,0</coordinates></Point></Placemark>
-<Placemark><name>TCG / Board Game Cafe &amp; Bar FUN</name><styleUrl>#s5</styleUrl><description>Board game and trading-card bar where the bartender will build you a cocktail based on a card you hand over. 10 min from Akiba, 1 min from Okachimachi.
+<Placemark><name>TCG / Board Game Cafe &amp; Bar FUN</name><styleUrl>#s5</styleUrl><description>A dim bar lined with board games and card boxes where the bartender will improvise you a cocktail based on a trading card you hand over — colour, flavour and all. 1 min from Okachimachi.
 
 HOURS: Evening–23:30, reservations advised. ¥500 cover.
 HAS: Food · Alcohol
 東京都台東区上野5-23-8 八重垣ビルB1F</description><Point><coordinates>139.775696,35.706604,0</coordinates></Point></Placemark>
-<Placemark><name>Anisong Bar Guild</name><styleUrl>#s5</styleUrl><description>The biggest anisong karaoke bar chain in Japan. Half concept cafe, half karaoke box — costumed staff sing with you. The easiest entry point if you want to sing.
+<Placemark><name>Anisong Bar Guild</name><styleUrl>#s5</styleUrl><description>Half concept cafe, half karaoke box: costumed staff sit with you and sing along rather than leaving you to it, so it never has the dead-air problem of a normal karaoke room. The easiest door to walk through if you want to actually sing.
 
 HOURS: Evening–late
 HAS: Food · Alcohol
 東京都千代田区外神田1-10-11 森ビルB1F</description><Point><coordinates>139.770859,35.698681,0</coordinates></Point></Placemark>
-<Placemark><name>Anisong Cafe Stars @AKIBA</name><styleUrl>#s5</styleUrl><description>Costumed staff perform otaku &#x27;arts&#x27; — song, dance, bits — between drinks. Late-night.
+<Placemark><name>Anisong Cafe Stars @AKIBA</name><styleUrl>#s5</styleUrl><description>Costumed staff break off between drinks to perform — song, dance, comedy bits — so the room keeps turning into a tiny stage show and back again. Late night.
 
 HOURS: Evening–late night
 HAS: Food · Alcohol
 東京都千代田区神田須田町2-23 野村第一ビル1F/B1</description><Point><coordinates>139.772079,35.696781,0</coordinates></Point></Placemark>
-<Placemark><name>Anisong DJ Bar Alchemist</name><styleUrl>#s5</styleUrl><description>Small DJ bar playing current anisong and Vocaloid rather than the classics. Younger, cheaper and much less intimidating than a club.
+<Placemark><name>Anisong DJ Bar Alchemist</name><styleUrl>#s5</styleUrl><description>A small, bright DJ bar playing current anisong and Vocaloid rather than the nostalgic canon — younger crowd, standing room, none of the intimidation of a proper club.
 
 HOURS: Evening–late; event nights vary
 HAS: Alcohol
 東京都千代田区神田佐久間町2-11 AOIビル2F</description><Point><coordinates>139.776352,35.697803,0</coordinates></Point></Placemark>
-<Placemark><name>Anisong DJ-club Raijin</name><styleUrl>#s5</styleUrl><description>Three floors, 40+ anime and subculture DJ events a month. A real club rather than a bar — check what&#x27;s on before going.
+<Placemark><name>Anisong DJ-club Raijin</name><styleUrl>#s5</styleUrl><description>A genuine three-floor club rather than a bar, running 40+ anime and subculture DJ events a month, each with its own crowd and dress code. Check what night you&#x27;re walking into.
 
 HOURS: Event nights, typically 22:00–late
 HAS: Alcohol
 東京都千代田区神田佐久間町2-10</description><Point><coordinates>139.776352,35.697803,0</coordinates></Point></Placemark>
-<Placemark><name>Londo Bell (Anisong Karaoke &amp; Dining)</name><styleUrl>#s5</styleUrl><description>Underground &#x27;secret base&#x27; fit-out with an actual food menu, which most anisong bars do not have. Staff know their series.
+<Placemark><name>Londo Bell (Anisong Karaoke &amp; Dining)</name><styleUrl>#s5</styleUrl><description>Fitted out as an underground secret base, all low ceiling and military-command staging, and unusually for an anisong bar there is a real kitchen behind it.
 
 HOURS: Evening–late
 HAS: Food · Alcohol
 東京都千代田区神田平河町2 大興ビルB1</description><Point><coordinates>139.775803,35.69783,0</coordinates></Point></Placemark>
-<Placemark><name>Mofuru</name><styleUrl>#s5</styleUrl><description>For people who want to hear anisong but not sing it. Cast in normal clothes, low-key, no karaoke pressure.
+<Placemark><name>Mofuru</name><styleUrl>#s5</styleUrl><description>Built for people who want anisong playing but do not want to be handed a microphone: cast in ordinary clothes, low lighting, conversation-level volume, no performance expected of you.
 
 HOURS: Evening–late
 HAS: Alcohol
 東京都千代田区外神田3-8-5</description><Point><coordinates>139.77063,35.702595,0</coordinates></Point></Placemark>
-<Placemark><name>Takamari Laboratory (Anisong Karaoke)</name><styleUrl>#s5</styleUrl><description>Anime-song and Vocaloid karaoke run as a fake &#x27;excitement research institute&#x27; — lab coats, clipboards, your song choices logged as data. Runs to 5am on Fri/Sat.
+<Placemark><name>Takamari Laboratory (Anisong Karaoke)</name><styleUrl>#s5</styleUrl><description>Anime-song and Vocaloid karaoke staged as a fake research institute: lab coats, clipboards, your song choices solemnly logged as data. Runs to 5am Fri and Sat.
 
 HOURS: 18:00–23:00 / Fri-Sat-hol 18:00–05:00
 HAS: Food · Alcohol
 東京都千代田区外神田3-6-17 菊地ビル1階</description><Point><coordinates>139.769791,35.702061,0</coordinates></Point></Placemark>
-<Placemark><name>eXeField Akiba (esports)</name><styleUrl>#s5</styleUrl><description>NTT&#x27;s esports venue inside Akihabara UDX. Cafe area with beer and food, play area by the hour, and frequent tournaments you can watch.
+<Placemark><name>eXeField Akiba (esports)</name><styleUrl>#s5</styleUrl><description>A proper esports arena inside Akihabara UDX — tiered seating, big screens, and a cafe you can drink in while a tournament runs in front of you. Play area bookable by the hour.
 
 HOURS: 11:00–22:00. Closed Tue.
 HAS: Food · Alcohol
@@ -525,7 +525,7 @@ HAS: Food · Alcohol · Shisha
 HOURS: Evening–late; check X account
 HAS: Alcohol · Shisha
 東京都千代田区外神田3-16-13</description><Point><coordinates>139.771484,35.702404,0</coordinates></Point></Placemark>
-<Placemark><name>Akiba Smokers</name><styleUrl>#s6</styleUrl><description>Neighbourhood shisha lounge on the Suehirocho side.
+<Placemark><name>Akiba Smokers</name><styleUrl>#s6</styleUrl><description>A plain neighbourhood shisha lounge on the quieter Suehirocho side, away from the Electric Town crowds.
 
 HOURS: Afternoon–late; check shop
 HAS: Alcohol · Shisha
@@ -535,12 +535,12 @@ HAS: Alcohol · Shisha
 HOURS: 19:00–06:00 daily
 HAS: Food · Alcohol · Shisha
 東京都千代田区外神田3-16-13 FTビル5階</description><Point><coordinates>139.771484,35.702404,0</coordinates></Point></Placemark>
-<Placemark><name>Bunny Palace</name><styleUrl>#s6</styleUrl><description>Bunny-costume concafe with shisha service.
+<Placemark><name>Bunny Palace</name><styleUrl>#s6</styleUrl><description>Bunny-costume concept cafe that also does shisha, tucked in an upper floor off Kanda Sakumacho.
 
 HOURS: Evening; check X account
 HAS: Alcohol · Shisha
 東京都千代田区神田佐久間町1-16-17 大橋ビル701</description><Point><coordinates>139.774399,35.6978,0</coordinates></Point></Placemark>
-<Placemark><name>C.STAND Akihabara</name><styleUrl>#s6</styleUrl><description>8th-floor shisha and drinks bar, very cheap (beer from ¥220), open 13:00 to 5am, full food menu.
+<Placemark><name>C.STAND Akihabara</name><styleUrl>#s6</styleUrl><description>An eighth-floor room with city windows, sofas and very late hours — more lounge than den, and cheap enough to sit in for hours. Full food menu, open to 5am.
 
 HOURS: 13:00–05:00 daily
 HAS: Food · Alcohol · Shisha
@@ -560,7 +560,7 @@ HAS: Alcohol · Shisha
 HOURS: 13:00–24:00 daily
 HAS: Alcohol · Shisha
 東京都千代田区外神田3-7-2 ラティスデュオ末広1F</description><Point><coordinates>139.770096,35.70224,0</coordinates></Point></Placemark>
-<Placemark><name>Shisha Bar Madoi</name><styleUrl>#s6</styleUrl><description>Small bar-style shisha spot, late hours.
+<Placemark><name>Shisha Bar Madoi</name><styleUrl>#s6</styleUrl><description>A small bar-format shisha room: counter seating, bartender-style service, closer to a drinking spot than a lounge to sink into.
 
 HOURS: Wed-Sat 17:00–04:00 / Sun 15:00–24:00. Closed Tuesdays.
 HAS: Alcohol · Shisha
@@ -572,108 +572,108 @@ HAS: Alcohol · Shisha
 東京都千代田区外神田3-10-7 ランドプール秋葉原3階</description><Point><coordinates>139.770905,35.701344,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Animal cafe</name>
-<Placemark><name>Akiba Fukurou (Owl Cafe)</name><styleUrl>#s7</styleUrl><description>About 40 owls, including rare species. Reservation-only, small groups, ~1 hour, deliberately low-volume and calm. Widely rated the best-run owl cafe in Tokyo.
+<Placemark><name>Akiba Fukurou (Owl Cafe)</name><styleUrl>#s7</styleUrl><description>Lights down, no music, near-silence, and about 40 owls on perches at eye level all around you. Reservation-only in small groups so it never gets loud or crowded. Much closer to a quiet aviary than to a cafe.
 
 HOURS: Approx 12:00–18:00/19:00, varies daily. Closed Tuesdays. Reservation required.
 HAS: Drinks only
 東京都千代田区神田練塀町67 セントラル秋葉原ビル7F</description><Point><coordinates>139.774765,35.700974,0</coordinates></Point></Placemark>
-<Placemark><name>Tokyo Doraku (Reptile Cafe)</name><styleUrl>#s7</styleUrl><description>Reptile cafe: snakes, lizards and tortoises you can handle. Closed Mon/Tue/Wed, so plan around it.
+<Placemark><name>Tokyo Doraku (Reptile Cafe)</name><styleUrl>#s7</styleUrl><description>Vivariums along every wall and staff who will hand you a snake. Reptile room first, cafe a distant second. Closed Mon-Wed, so plan around it.
 
 HOURS: Weekdays 12:00–20:00 / Sat-Sun 12:00–19:00. Closed Mon-Wed.
 HAS: Drinks only
 東京都千代田区神田須田町1-4-23</description><Point><coordinates>139.767883,35.69479,0</coordinates></Point></Placemark>
-<Placemark><name>Cat Cafe MOCHA Akihabara</name><styleUrl>#s7</styleUrl><description>The design-led cat cafe chain — bright timber, plants, cats with room to escape you. Much nicer room than the older cat cafes.
+<Placemark><name>Cat Cafe MOCHA Akihabara</name><styleUrl>#s7</styleUrl><description>Bright timber, plants, big windows and high walkways so the cats can get away from you whenever they like. The room is designed like a good apartment rather than a holding pen, which is the whole difference.
 
 HOURS: Typically 10:00–20:00
 HAS: Drinks only
 東京都千代田区外神田4-4-3 秋葉原SILビル2F</description><Point><coordinates>139.771774,35.701344,0</coordinates></Point></Placemark>
-<Placemark><name>Nekokissa Coorikuya Akihabara</name><styleUrl>#s7</styleUrl><description>Older-style Japanese cat cafe, calmer and less styled than MOCHA. 5 min from the station.
+<Placemark><name>Nekokissa Coorikuya Akihabara</name><styleUrl>#s7</styleUrl><description>Older, dimmer and plainer than MOCHA — a lived-in room rather than a styled one. Calmer for it.
 
 HOURS: Typically 11:00–20:00
 HAS: Drinks only
 東京都千代田区外神田4-4-10 3F</description><Point><coordinates>139.771866,35.701023,0</coordinates></Point></Placemark>
-<Placemark><name>Rabbit &amp; Hedgehog Paradise Akihabara</name><styleUrl>#s7</styleUrl><description>Hedgehogs and rabbits, in the Coo&amp;RIKU building. Cat Cafe Sorarikuya is one floor up in the same block.
+<Placemark><name>Rabbit &amp; Hedgehog Paradise Akihabara</name><styleUrl>#s7</styleUrl><description>Small functional rooms inside a pet-shop building. No atmosphere to speak of; you are here for the hedgehogs and rabbits, not the setting.
 
 HOURS: Daytime into early evening; varies.
 HAS: Drinks only
 東京都千代田区外神田4-4-10</description><Point><coordinates>139.771866,35.701023,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Historic Kanda</name>
-<Placemark><name>Amanoya</name><styleUrl>#s8</styleUrl><description>Amazake shop founded 1846, at the foot of the Kanda Myojin shrine steps. The koji is still fermented in cellars under the building. Daytime only, closed Tuesdays. In summer they do an amazake shaved ice.
+<Placemark><name>Amanoya</name><styleUrl>#s8</styleUrl><description>A wooden shopfront at the foot of the Kanda Myojin shrine steps with fermentation cellars still working under the floorboards. You sit in a small tatami tea room off the shop, next to the shrine gate. Reads as a shrine outbuilding, which is more or less what it is. Daytime only.
 
 HOURS: Cafe 10:00–16:00, shop to 17:00. Closed Tue.
 HAS: Food · Alcohol
 東京都千代田区外神田2-18-15</description><Point><coordinates>139.766983,35.701122,0</coordinates></Point></Placemark>
-<Placemark><name>Botan</name><styleUrl>#s8</styleUrl><description>Chicken sukiyaki cooked over binchotan charcoal in an iron pan, at your table, in a pre-war wooden house with tatami rooms. Designated historic building. Feels like eating in 1930.
+<Placemark><name>Botan</name><styleUrl>#s8</styleUrl><description>Paper screens, tatami, an iron pan of charcoal set on your table, and a woman in kimono who cooks the whole thing herself and will not let you touch it. No menu, no choices. It feels like eating in 1930 because structurally you are.
 
 HOURS: Roughly 11:30–21:00. Closed Sundays &amp; holidays. Reservation advisable.
 HAS: Food · Alcohol
 東京都千代田区神田須田町1-15</description><Point><coordinates>139.768738,35.696365,0</coordinates></Point></Placemark>
-<Placemark><name>Ise-gen</name><styleUrl>#s8</styleUrl><description>Founded 1830, specialists in anko (monkfish) hotpot, in a 1930 wooden building that is a designated Tokyo Historic Building. Tatami rooms, charcoal, the works. Anko year-round; river fish in summer.
+<Placemark><name>Ise-gen</name><styleUrl>#s8</styleUrl><description>A 1937 wooden house where you sit on tatami around a charcoal pot on the floor. In winter the entire building smells of monkfish stock. One of four pre-war houses on the same Kanda corner, all designated historic buildings — the densest surviving pocket of 1930s Tokyo anywhere central.
 
 HOURS: Tue-Fri 11:30–14:00 &amp; 17:00–22:00 / Sat-Sun-hol 11:30–22:00. Closed Mon; Apr–Oct also closed Sun &amp; hol.
 HAS: Food · Alcohol
 東京都千代田区神田須田町1-11-1</description><Point><coordinates>139.76918,35.696434,0</coordinates></Point></Placemark>
-<Placemark><name>Kanda Matsuya</name><styleUrl>#s8</styleUrl><description>Founded 1884, in a 1925 wooden building that survived the war and the earthquake. Communal tables, hand-cut soba, sake in the afternoon. A Tokyo Selected Historic Building.
+<Placemark><name>Kanda Matsuya</name><styleUrl>#s8</styleUrl><description>A 1925 wooden room that came through both the earthquake and the firebombing, still run on communal tables — you get sat down opposite strangers and that is the point. Loud, fast, thick with men drinking sake at three in the afternoon.
 
 HOURS: 11:00–20:00 (Sat to 19:00). Closed Sundays &amp; holidays.
 HAS: Food · Alcohol
 東京都千代田区神田須田町1-13</description><Point><coordinates>139.768829,35.696186,0</coordinates></Point></Placemark>
-<Placemark><name>Kanda Yabu Soba</name><styleUrl>#s8</styleUrl><description>Founded 1880. Soba served in a garden-walled wooden house; the waitresses still sing the orders across the room in a chant. Rebuilt after a 2013 fire but faithfully.
+<Placemark><name>Kanda Yabu Soba</name><styleUrl>#s8</styleUrl><description>You come through a walled garden into a low wooden room, and the thing that hits you is the sound: every order is called across the floor in a singsong chant, staff in kimono answering each other over your head. It has run that way for a century and the whole room moves to it.
 
 HOURS: 11:30–20:00 (LO). Closed Wednesdays.
 HAS: Food · Alcohol
 東京都千代田区神田淡路町2-10</description><Point><coordinates>139.768494,35.697235,0</coordinates></Point></Placemark>
-<Placemark><name>Myojinshita Kandagawa</name><styleUrl>#s8</styleUrl><description>Grilled eel, founded 1805. Rebuilt after the earthquake and the firebombing, still in the family. Tatami rooms, charcoal, no menu theatre — the oldest restaurant on this list by a wide margin.
+<Placemark><name>Myojinshita Kandagawa</name><styleUrl>#s8</styleUrl><description>Shoes off, tatami rooms, charcoal smoke, and a complete absence of theatre — the atmosphere here is that nothing has been added since 1805. Same family throughout. Booking, and dress like you mean it.
 
 HOURS: Lunch and dinner; closed Sun. Booking advised.
 HAS: Food · Alcohol
 東京都千代田区外神田2-5-11</description><Point><coordinates>139.769089,35.70039,0</coordinates></Point></Placemark>
-<Placemark><name>Shoeitei</name><styleUrl>#s8</styleUrl><description>Western-style Japanese diner founded 1907. The signature dish, a savoury kakiage fritter, was invented at the request of the novelist Natsume Soseki. Lunchtime, closed weekends.
+<Placemark><name>Shoeitei</name><styleUrl>#s8</styleUrl><description>Tiny, plain and family-run, and pointedly not restored: laminate, a counter, a few tables, an old till. The mood is Showa office lunch rather than heritage dining, which is exactly why it is worth the walk.
 
 HOURS: Lunch–early evening; closed Sun &amp; hol.
 HAS: Food · Alcohol
 東京都千代田区神田淡路町2-8</description><Point><coordinates>139.768417,35.696716,0</coordinates></Point></Placemark>
-<Placemark><name>Takemura</name><styleUrl>#s8</styleUrl><description>1930 three-storey wooden sweets house with an irimoya roof — one of the most photographed buildings in central Tokyo. Age-manju and zenzai. Afternoon only.
+<Placemark><name>Takemura</name><styleUrl>#s8</styleUrl><description>A three-storey wooden sweets house from 1930 with an irimoya roof that reads as four stacked layers from the street, bamboo and plum carved into the first-floor railing by hand, and wooden lanterns hung under the eaves. Bamboo turns up again in the ceiling and the window frames. One of the most photographed buildings in central Tokyo, and inside it is still just a very quiet afternoon room.
 
 HOURS: Roughly 11:00–20:00. Closed Sundays &amp; holidays.
 HAS: Food
 東京都千代田区神田須田町1-19</description><Point><coordinates>139.768936,35.696804,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Curry &amp; local food</name>
-<Placemark><name>Akihabara Caligari</name><styleUrl>#s9</styleUrl><description>Won the Kanda Curry Grand Prix in 2019 and placed second in 2023. The house curry is a coconut-heavy Thai-Japanese hybrid that started as an off-menu dish at a Ginza club. Open 11am to 11pm straight through, which almost nothing here does.
+<Placemark><name>Akihabara Caligari</name><styleUrl>#s9</styleUrl><description>Worth being straight with you: this is a food stop, not an experience — a small counter room with no theme at all. It earns its place because it is open 11am to 11pm without a break, so it is the fallback when every atmospheric place in Kanda is shut between services.
 
 HOURS: 11:00–23:00 daily, no break
 HAS: Food · Alcohol
 東京都千代田区外神田3-6-9 沖村ビル1F</description><Point><coordinates>139.77005,35.70285,0</coordinates></Point></Placemark>
-<Placemark><name>Bondy (Kanda Jimbocho)</name><styleUrl>#s9</styleUrl><description>The 1978 shop that started Jimbocho&#x27;s whole European-curry style, and the first-ever Kanda Curry Grand Prix winner. Comes with two boiled potatoes and a lot of butter. Up in a second-floor bookshop building, 15 min from Akiba.
+<Placemark><name>Bondy (Kanda Jimbocho)</name><styleUrl>#s9</styleUrl><description>The one curry shop here with a room worth sitting in: up a staircase inside a second-hand bookshop building in Jimbocho, so you eat surrounded by the book district&#x27;s particular dusty quiet. Dim, wood-panelled, no rush. 15 min from Akiba.
 
 HOURS: Roughly 11:00–22:00; queues at lunch
 HAS: Food · Alcohol
 東京都千代田区神田神保町2-3 神田古書センター2F</description><Point><coordinates>139.757355,35.695724,0</coordinates></Point></Placemark>
-<Placemark><name>Hinoya Curry (Kanda main)</name><styleUrl>#s9</styleUrl><description>Won the Kanda Curry Grand Prix in 2013 and spawned a chain off the back of it. Sweet-then-sharp Japanese curry, katsu on top, eaten fast at a counter.
+<Placemark><name>Hinoya Curry (Kanda main)</name><styleUrl>#s9</styleUrl><description>A stand-and-eat counter with zero atmosphere, listed only because Akihabara and Kanda are a serious curry district and this is the shop that won it and turned into a chain. Fast, cheap, in and out.
 
 HOURS: Lunch through evening; check on the day
 HAS: Food
 東京都千代田区鍛冶町2-11-16</description><Point><coordinates>139.772186,35.694126,0</coordinates></Point></Placemark>
 </Folder>
 <Folder><name>Bar / craft</name>
-<Placemark><name>Hitachino Brewing Lab (Kanda Manseibashi)</name><styleUrl>#s10</styleUrl><description>Craft beer inside the restored 1912 Manseibashi Station viaduct arches — mAAch ecute. Red-owl Hitachino Nest on tap, trains passing overhead, brick everywhere.
+<Placemark><name>Hitachino Brewing Lab (Kanda Manseibashi)</name><styleUrl>#s10</styleUrl><description>You drink inside the brick arches of the 1912 Manseibashi station with the Chuo line running directly overhead — you feel the trains through the floor before you hear them. Bare red brick, iron fittings, and a deck out over the Kanda river.
 
 HOURS: Mon-Sat 11:00–23:00 (LO 22:30) / Sun &amp; hol 11:00–21:00 (LO 20:30)
 HAS: Food · Alcohol
 東京都千代田区神田須田町1-25-4 マーチエキュート神田万世橋</description><Point><coordinates>139.769943,35.697353,0</coordinates></Point></Placemark>
-<Placemark><name>mAAch ecute Kanda Manseibashi</name><styleUrl>#s10</styleUrl><description>The 1912 Manseibashi station, converted. Original red brick arches and the old platform stairs are still there, and there is a deck over the Kanda river. Cafes, a bakery and bars inside — the nicest place in the area to sit outside with a drink.
+<Placemark><name>mAAch ecute Kanda Manseibashi</name><styleUrl>#s10</styleUrl><description>A 1912 station converted instead of demolished. The original red brick arches are intact, the old platform staircase still climbs to a viewing deck set between two live tracks, and there is a river deck below. Trains pass on both sides while you sit. The nicest place in the whole area to be outside with a drink.
 
 HOURS: Shops typically 11:00–21:00 (restaurants later)
 HAS: Food · Alcohol
 東京都千代田区神田須田町1-25-4</description><Point><coordinates>139.769943,35.697353,0</coordinates></Point></Placemark>
-<Placemark><name>2k540 AKI-OKA ARTISAN</name><styleUrl>#s10</styleUrl><description>Fifty craft workshops built into the railway viaduct between Akihabara and Okachimachi, with cafes among them. Daytime, and most tenants close Wednesdays.
+<Placemark><name>2k540 AKI-OKA ARTISAN</name><styleUrl>#s10</styleUrl><description>A long white-painted viaduct with daylight falling between the pillars and fifty craft workshops built into the arches, cafes scattered among them. Almost no tourists, very quiet, and you watch people actually making things. Daytime only.
 
 HOURS: Typically 11:00–19:00. Many shops closed Wed.
 HAS: Food
 東京都台東区上野5-9</description><Point><coordinates>139.774155,35.703461,0</coordinates></Point></Placemark>
-<Placemark><name>Hitachino Brewing Akihabara</name><styleUrl>#s10</styleUrl><description>Sister venue under the SEEKBASE arches with an on-site distillery — Hinomaru whisky and gin made in the room. Same block as Tokyo Video Gamers.
+<Placemark><name>Hitachino Brewing Akihabara</name><styleUrl>#s10</styleUrl><description>Under the SEEKBASE arches with a working still standing in the room, so you are drinking next to the distilling gear rather than a photo of it.
 
 HOURS: 11:00–22:00
 HAS: Food · Alcohol
